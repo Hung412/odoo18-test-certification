@@ -52,7 +52,10 @@ Câu hỏi và đáp án viết bằng **tiếng Anh** như đề thật; giao d
 
 **Câu hỏi có hình (Đề 7–12):** Đề 7–9 có 12 câu, Đề 10–12 có 15 câu kèm hình giao diện Odoo 18, ví dụ kanban CRM, form hóa đơn, statusbar, danh sách, trang Settings, màn hình POS. Câu hỏi thường trỏ vào một vị trí được đánh số trên hình ("marker 1"). Hình được vẽ lại bằng HTML/CSS theo giao diện Odoo 18 với dữ liệu demo (không phải ảnh chụp thật), nên vẫn nằm gọn trong một file HTML. Từ Đề 10, mỗi hình được vẽ theo đúng view XML của Odoo 18 (nút trên header, trạng thái statusbar, nhãn trường, tab, smart button).
 
-**Độ dài đáp án:** các lựa chọn được viết với độ dài và mức chi tiết tương đương nhau. Đáp án đúng chỉ là lựa chọn dài nhất ở khoảng 10–23% số câu và ngắn nhất ở khoảng 20–30%, nên mẹo "chọn câu dài nhất" không còn tác dụng. Tỉ lệ từng đề được in ra mỗi lần chạy `python3 build.py`.
+**Format câu hỏi giống đề thật:** đề thật có 125 câu trong 90 phút, tức khoảng 43 giây/câu, nên câu hỏi phải ngắn. Toàn bộ 12 đề được viết theo [docs/question-style.md](docs/question-style.md), đặc tả rút ra từ trang chứng chỉ Odoo 18, bộ flashcard Odoo 18 của người dự thi và chia sẻ của người đã thi đạt:
+- câu hỏi trung bình **10–12 từ**, đáp án **2–4 từ**, dùng đúng nhãn Odoo 18;
+- nhiều dạng câu như đề thật: hỏi trực tiếp, **Có/Không**, **Đúng/Sai** (2 lựa chọn), **"Which of the following is NOT…"**, câu có hình và một ít tình huống ngắn; mỗi câu có 2–4 lựa chọn;
+- đáp án đúng không lộ qua độ dài: chỉ là lựa chọn dài nhất ở khoảng 16–23% số câu (tỉ lệ từng đề được in khi chạy `python3 build.py`).
 
 ## Tính năng
 
@@ -60,7 +63,7 @@ Câu hỏi và đáp án viết bằng **tiếng Anh** như đề thật; giao d
 - Đồng hồ đếm ngược, thanh tiến độ, bảng lưới các câu để nhảy nhanh tới câu bất kỳ.
 - Đánh dấu câu cần xem lại; nút *Xóa lựa chọn* để bỏ trống câu chưa chắc (bỏ trống không bị trừ điểm).
 - Tùy chọn xáo trộn thứ tự câu hỏi và đáp án.
-- Phím tắt: `A`–`D` chọn đáp án · `←` `→` chuyển câu · `F` đánh dấu · `Del` xóa lựa chọn.
+- Phím tắt: `A`–`D` chọn đáp án (Đúng/Sai: `A`/`B`) · `←` `→` chuyển câu · `F` đánh dấu · `Del` xóa lựa chọn.
 - Lỡ tải lại trang vẫn làm tiếp được, thời gian vẫn tiếp tục chạy.
 
 **Sau khi nộp bài**

@@ -3,7 +3,7 @@
 
 Mỗi file data/setN.json là một đề (danh sách câu hỏi). Chạy: python3 build.py (thêm --check để chỉ kiểm tra, không ghi file)
 """
-import collections, glob, json, os, re, sys
+import collections, glob, json, os, re, statistics, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "Odoo18_Mock_Certification.html")
@@ -24,10 +24,11 @@ def check(qs):
     errs = []
     for q in qs:
         tag = f"set{q['set']}: {q['question'][:60]}"
-        if len(q["options"]) != 4 or len(set(q["options"])) != 4:
-            errs.append(f"cần 4 đáp án khác nhau - {tag}")
-        if q["answer"] not in range(4):
-            errs.append(f"answer phải là 0..3 - {tag}")
+        n = len(q["options"])
+        if not 2 <= n <= 5 or len(set(q["options"])) != n:
+            errs.append(f"cần 2–5 đáp án khác nhau - {tag}")
+        if q["answer"] not in range(n):
+            errs.append(f"answer phải là 0..{n - 1} - {tag}")
     dup = [k for k, v in collections.Counter(q["question"].strip().lower() for q in qs).items() if v > 1]
     errs += [f"câu hỏi trùng: {d[:80]}" for d in dup]
     return errs
@@ -37,13 +38,19 @@ def report(qs):
     by_set = collections.defaultdict(list)
     for q in qs:
         by_set[q["set"]].append(q)
-    print("đề  số câu  hình  đúng=dài nhất  đúng=ngắn nhất")
+    words = lambda s: len(s.split())
+    print("đề  số câu  hình  từ/câu hỏi  từ/đáp án  2 lựa chọn  đúng=dài nhất  đúng=ngắn nhất")
     for n, g in sorted(by_set.items()):
-        lens = [[len(o) for o in q["options"]] for q in g]
-        longest = sum(1 for q, l in zip(g, lens) if l[q["answer"]] == max(l) and l.count(max(l)) == 1)
-        shortest = sum(1 for q, l in zip(g, lens) if l[q["answer"]] == min(l) and l.count(min(l)) == 1)
+        # Độ dài chỉ tính trên câu có từ 3 lựa chọn (câu Đúng/Sai, Có/Không không có ý nghĩa)
+        multi = [q for q in g if len(q["options"]) >= 3] or g
+        lens = [[len(o) for o in q["options"]] for q in multi]
+        longest = sum(1 for q, l in zip(multi, lens) if l[q["answer"]] == max(l) and l.count(max(l)) == 1)
+        shortest = sum(1 for q, l in zip(multi, lens) if l[q["answer"]] == min(l) and l.count(min(l)) == 1)
         imgs = sum(1 for q in g if q.get("image"))
-        print(f"{n:>3} {len(g):>7} {imgs:>5} {longest/len(g):>13.0%} {shortest/len(g):>15.0%}")
+        stem = statistics.median(words(q["question"]) for q in g)
+        opt = statistics.median(words(o) for q in g for o in q["options"])
+        two = sum(1 for q in g if len(q["options"]) == 2) / len(g)
+        print(f"{n:>3} {len(g):>7} {imgs:>5} {stem:>11} {opt:>10} {two:>11.0%} {longest/len(multi):>14.0%} {shortest/len(multi):>15.0%}")
 
 
 def main():

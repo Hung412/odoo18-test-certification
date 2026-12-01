@@ -282,7 +282,7 @@ const fmtOf = n => FORMATS.find(f=>f.sets.includes(n)) || FORMATS[0];
 const durOf = n => fmtOf(n).minutes*60; // giây
 const PASS = 0.70;
 const SUBJECT_ORDER = ["Website","eCommerce","Survey","Marketing","CRM","Sales","Purchase","Project","Timesheets","Accounting","Inventory","Manufacturing","HR","Spreadsheet","Point of Sale","Studio"];
-const KEYS = "ABCD";
+const KEYS = "ABCDE";
 const app = document.getElementById("app");
 const store = {
   get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
@@ -365,11 +365,13 @@ function startExam(n){
   if(opt.shufQ) qs = shuffle(qs);
   S = { set:n, start:Date.now(), end:Date.now()+durOf(n)*1000,
         order: qs.map(q=>q.id),
-        perm: Object.fromEntries(qs.map(q=>[q.id, opt.shufO ? shuffle([0,1,2,3]) : [0,1,2,3]])),
+        perm: Object.fromEntries(qs.map(q=>[q.id, permFor(q, opt.shufO)])),
         ans:{}, flags:{}, cur:0 };
   save(); renderExam();
 }
 const save = () => S && store.set("o18_active", S);
+// Câu 2 lựa chọn (True/False, Yes/No) giữ nguyên thứ tự; câu khác xáo nếu người dùng bật
+function permFor(q, shuf){ const idx = q.options.map((_,i)=>i); return shuf && idx.length > 2 ? shuffle(idx) : idx; }
 
 /* ================= EXAM ================= */
 function renderExam(){
@@ -389,7 +391,7 @@ function renderExam(){
       </div>
       <div class="grid" id="grid"></div>
       <div class="legend"><span><i style="background:var(--accent);border-color:var(--accent)"></i>Đã trả lời</span><span><i></i>Chưa trả lời</span><span><i style="background:var(--warn);border-color:var(--warn);border-radius:50%"></i>Xem lại</span></div>
-      <div class="kbd">Phím tắt: A–D chọn · ← → chuyển câu · F đánh dấu · Del xóa</div>
+      <div class="kbd">Phím tắt: A–E chọn · ← → chuyển câu · F đánh dấu · Del xóa</div>
     </aside>
   </div>`;
   document.getElementById("submit").onclick = confirmSubmit;
@@ -458,7 +460,7 @@ document.addEventListener("keydown", e=>{
   if(!S || !document.getElementById("qcard") || document.querySelector(".modal")) return;
   if(e.target.matches("input[type=text],select,textarea")) return;
   const id = S.order[S.cur], k = e.key.toUpperCase();
-  if(KEYS.includes(k) && k.length===1){ S.ans[id] = S.perm[id][KEYS.indexOf(k)]; save(); drawQ(); }
+  if(KEYS.includes(k) && k.length===1){ const o = S.perm[id][KEYS.indexOf(k)]; if(o!==undefined){ S.ans[id] = o; save(); drawQ(); } }
   else if(e.key==="ArrowRight") go(1);
   else if(e.key==="ArrowLeft") go(-1);
   else if(k==="F"){ S.flags[id]=!S.flags[id]; if(!S.flags[id]) delete S.flags[id]; save(); drawQ(); }
@@ -506,8 +508,8 @@ function openAttempt(at){
   if(!rec) return;
   const ids = rec.order.map(k=>KIDX.get(k)).filter(i=>i!==undefined); // bỏ qua câu đã bị xóa khỏi đề
   const st = {set:rec.set, order:ids,
-    perm: Object.fromEntries(ids.map(i=>[i, rec.perm[qkey(QBANK[i])] || [0,1,2,3]])),
-    ans: Object.fromEntries(ids.filter(i=>rec.ans[qkey(QBANK[i])]!==undefined).map(i=>[i, rec.ans[qkey(QBANK[i])]])),
+    perm: Object.fromEntries(ids.map(i=>{ const p = rec.perm[qkey(QBANK[i])]; return [i, p && p.length===QBANK[i].options.length ? p : permFor(QBANK[i], false)]; })),
+    ans: Object.fromEntries(ids.filter(i=>{ const a = rec.ans[qkey(QBANK[i])]; return a!==undefined && a < QBANK[i].options.length; }).map(i=>[i, rec.ans[qkey(QBANK[i])]])),
     flags: Object.fromEntries(ids.filter(i=>rec.flags.includes(qkey(QBANK[i]))).map(i=>[i, true]))};
   renderResults({st, g:grade(st), used:rec.used, timeout:rec.timeout, at, fromHist:true});
 }
@@ -632,7 +634,7 @@ function renderResults({st, g, used, timeout, at, fromHist}){
     const list = g.rows.filter(r => (f==="all" || (f==="flag"?r.flag:r.r===f)) && (!sub || r.q.subject===sub));
     const lbl = {c:"Đúng", w:"Sai", u:"Bỏ trống"};
     document.getElementById("review").innerHTML = list.length ? list.map(r=>{
-      const p = st.perm[r.id] || [0,1,2,3];
+      const p = st.perm[r.id] || permFor(r.q, false);
       return `<article class="rv ${r.r}">
         <div class="top"><span class="pill ${r.r}">${lbl[r.r]}</span><span class="mono">Câu ${r.i+1}</span><span>${esc(r.q.subject)}</span>${r.flag?`<span>· đã đánh dấu</span>`:""}<span style="margin-left:auto" class="mono">${r.r==="c"?"+1":r.r==="w"?"−0,5":"0"}</span></div>
         <p class="q">${esc(r.q.question)}</p>

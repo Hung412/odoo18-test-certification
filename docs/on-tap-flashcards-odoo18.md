@@ -2,7 +2,7 @@
 
 Tổng hợp từ tài liệu *Odoo V.18 Certification Study Guide: Key Concepts & Features* trên Studocu. Tài liệu gốc là một bộ flashcard hỏi–đáp xuất từ Quizlet (khoảng 73 thẻ, 13 trang).
 
-- Chỉ đọc được phần xem trước công khai, khoảng 50 thẻ. Các thẻ **13–16, 26–33, 47–50, 62–68** nằm sau Premium nên không có ở đây.
+- Bản đầy đủ 74 thẻ đọc được trên Quizlet (bộ "Odoo V.18 Certification"). Các thẻ trước đó bị khóa trên Studocu nằm ở mục 7.
 - Nội dung được viết lại ngắn gọn, nhóm theo chủ đề, không theo thứ tự gốc.
 - Bộ flashcard do người dùng tự soạn, không phải tài liệu của Odoo. Mình đã đối chiếu những thẻ đáng ngờ với mã nguồn và tài liệu Odoo 18:
   - ✅ đúng với Odoo 18
@@ -89,7 +89,50 @@ Tổng hợp từ tài liệu *Odoo V.18 Certification Study Guide: Key Concepts
 
 | Câu hỏi | Ghi nhớ |
 |---|---|
-| Thẻ gốc chỉ còn mệnh đề "một bản ghi là folder hoặc article, không thể là cả hai" (mất phần câu hỏi). | ⚠️ Nên hiểu thận trọng. Knowledge của Odoo 18 không có "folder" riêng: mọi thứ đều là **article**, và một article có thể chứa các article con. Hãy đọc kỹ đề thật trước khi áp dụng mệnh đề này. |
+| Đúng hay sai: "Trong Knowledge, một bản ghi là folder hoặc article, không thể là cả hai." | **FALSE.** Knowledge không có "folder" riêng: mọi thứ đều là **article**, và một article vừa có nội dung vừa chứa được các article con. |
+
+## 7. Các thẻ bổ sung (trước đó bị khóa trên Studocu)
+
+**Chung**
+
+| Câu hỏi | Ghi nhớ |
+|---|---|
+| Mặc định follower được thông báo khi nào? | Khi có **message** trên bản ghi. Người được **@mention** cũng nhận thông báo. Log note thì không thông báo cho follower. |
+| Biểu tượng nhỏ **EN** bên phải một trường trên form sản phẩm là gì? | Trường **dịch được**: bấm vào để nhập giá trị theo từng ngôn ngữ. |
+| Archive một công ty thế nào? | Settings ‣ **Manage Companies** ‣ chọn dòng công ty ‣ **Actions ‣ Archive**. |
+| Email template bị hỏng, đưa về bản gốc thế nào? | Settings ‣ **Review All Templates** ‣ mở template ‣ bấm **Reset Template**. |
+
+**Website**
+
+| Câu hỏi | Ghi nhớ |
+|---|---|
+| Block đã chỉnh sửa có dùng lại được không? | **Có**: lưu block lại rồi dùng ở bất kỳ trang nào. |
+| Building block dùng chung cho mọi theme hay riêng từng theme? | **Dùng chung**: mọi theme có cùng block và tính năng. |
+| Ẩn block theo thiết bị nào? | **Desktop** và **Mobile**. |
+| Tab **Optimize SEO** để làm gì? | ⚠️ Thẻ gốc ghi "tự sinh title và description". Thực tế hộp thoại này cho bạn **nhập và chỉnh** title, description, keyword và xem trước kết quả tìm kiếm, không tự sinh nội dung. |
+| Tùy biến giao diện mobile được không? | **Có**, Odoo 18 có chế độ xem mobile trong editor. ⚠️ Lưu ý: các tùy chọn riêng cho mobile (ẩn/hiện, thứ tự cột…) không ảnh hưởng desktop, nhưng nội dung chữ thì dùng chung cho cả hai. |
+| Thêm **cookie bar** tùy chỉnh? | Bật trong **Website ‣ Configuration ‣ Settings**. |
+| Block **Search Bar** chọn được đối tượng tìm kiếm không? | **Có**: sản phẩm, trang, blog, sự kiện, việc làm, forum, khóa học (tùy module đã cài). |
+
+**Survey**
+
+| Câu hỏi | Ghi nhớ |
+|---|---|
+| Câu hỏi **Matrix** là gì? | Mỗi **dòng** là một câu hỏi con, người trả lời chọn đáp án ở các **cột**. |
+| Question Selection = **Randomized per Section**? | Mỗi section chỉ hiện một số câu chọn ngẫu nhiên, số câu đặt theo từng section. Chế độ này bị bỏ qua với Live Session. |
+| Kết thúc survey bằng lời nhắn riêng? | Nhập nội dung vào tab **End Message** của survey. |
+| (Câu có hình) Sản phẩm "Relaxing 25 Minute Massage": Product Type = Service, Invoicing Policy = Based on Timesheets, Create on Order = Nothing. Sửa trường nào? | **Invoicing Policy**: đây là dịch vụ giá cố định, nên không lập hóa đơn theo timesheet. |
+
+**CRM**
+
+| Câu hỏi | Ghi nhớ |
+|---|---|
+| Đúng hay sai: "Xóa một opportunity cũng giống như đánh dấu Lost." | **FALSE**: Lost giữ lại bản ghi (archive, có Lost Reason) để thống kê; xóa là mất hẳn. |
+| Đúng hay sai: "Trung bình, lead dễ thắng hơn opportunity." | **FALSE**. |
+| Báo cáo **Forecast** dùng để làm gì? | Xem nhanh các opportunity, nhóm theo **Expected Closing** (theo tháng). |
+| Gắn một sales order có sẵn vào một opportunity có sẵn được không? | **Có**: trên sales order, tab **Other Info**, trường **Opportunity**. |
+| Trường **Probability** trên opportunity cho biết gì? | Khả năng chốt được thương vụ với khách này. |
+| Thêm **Property** vào form opportunity thế nào? | Bấm biểu tượng **bánh răng** trên form ‣ **Add Properties**. |
 
 ---
 
@@ -102,5 +145,7 @@ Tổng hợp từ tài liệu *Odoo V.18 Certification Study Guide: Key Concepts
 5. Bước thêm thông tin trước thanh toán tên là **Extra Step During Checkout**.
 6. Hai filter **khác nhóm** là AND, **cùng nhóm** là OR.
 7. Lưu bằng `Alt+S`, hủy thay đổi bằng `Alt+J`, mở command palette bằng `Ctrl+K`.
+8. **Optimize SEO** là để bạn tự nhập title/description, không tự sinh.
+9. Lost ≠ Delete: Lost chỉ archive opportunity và giữ lại để thống kê.
 
 Các chủ đề này cũng có trong 12 đề thi thử của repo (nhất là phần Website, eCommerce và CRM ở Đề 7–12), dùng để luyện lại sau khi ôn.

@@ -141,6 +141,7 @@ GitHub Pages cho repo **private** cần gói GitHub Pro / Team / Enterprise. V�
 
 ## Nguồn tham khảo
 
+- Khóa học Udemy: https://www.udemy.com/course/odoo-18-certification-exam-preparation/
 - Video https://www.youtube.com/watch?v=pUsalBKh8G4
 - Ghi chú ôn tập (flashcard đã đối chiếu với Odoo 18): [docs/on-tap-flashcards-odoo18.md](docs/on-tap-flashcards-odoo18.md)
 - Tài liệu chính thức Odoo 18.0: <https://www.odoo.com/documentation/18.0/>

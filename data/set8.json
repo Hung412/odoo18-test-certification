@@ -4,11 +4,10 @@
   "question": "In the image, which action blocked this bill and can unblock it?",
   "options": [
    "Purchase Warning on the vendor",
-   "Lock Dates exception",
    "(Un)Block Payment",
    "Should Be Paid set to No"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Action '(Un)Block Payment' (menu Actions) đặt Payment Status = Blocked, hiện ribbon Blocked và ẩn nút Pay; chạy lại action đó sẽ mở khóa. Purchase Warning chỉ cảnh báo trên PO, không chặn thanh toán bill.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/payments.html",
   "image": "<div class=\"ox\"><div class=\"ox-nav\"><span class=\"ox-app\">Accounting</span><span>Dashboard</span><span>Customers</span><span>Vendors</span><span>Accounting</span><span>Reporting</span><span>Configuration</span></div><div class=\"ox-cp\"><div><span class=\"ox-btn ox-primary\">New</span><span class=\"ox-bc\"><a>Bills</a> / <b>BILL/2025/03/0007</b></span></div><div><span class=\"ox-pager\">1 / 9</span></div></div><div class=\"ox-body\"><div class=\"ox-bar\"><div><span class=\"ox-btn ox-primary\">Print</span><span class=\"ox-btn\">Credit Note</span><span class=\"ox-btn\">Reset to Draft</span></div><div class=\"ox-status\"><span>Draft</span><span class=\"on\">Posted</span></div></div><div class=\"ox-sheet\"><div class=\"ox-ribbon\">Blocked</div><div class=\"ox-title\"><small>Vendor Bill</small>BILL/2025/03/0007</div><div class=\"ox-fields\"><div><div class=\"ox-f\"><span class=\"l\">Vendor</span><span class=\"v\">Wood Corner</span></div><div class=\"ox-f\"><span class=\"l\">Bill Reference</span><span class=\"v\">WC-2291</span></div></div><div><div class=\"ox-f\"><span class=\"l\">Bill Date</span><span class=\"v\">03/18/2025</span></div><div class=\"ox-f\"><span class=\"l\">Due Date</span><span class=\"v\">04/17/2025</span></div></div></div><div class=\"ox-tabs\"><span class=\"on\">Invoice Lines</span><span>Journal Items</span><span>Other Info</span></div><table class=\"ox-list\"><thead><tr><th>Product</th><th class=\"n\">Quantity</th><th class=\"n\">Price</th><th>Taxes</th><th class=\"n\">Amount</th></tr></thead><tbody><tr><td>[FURN_7800] Desk Combination</td><td class=\"n\">4.00</td><td class=\"n\">380.00</td><td><span class=\"ox-tag c1\">15%</span></td><td class=\"n\">$ 1,520.00</td></tr></tbody></table><div style=\"margin-left:auto;width:290px;margin-top:10px;font-size:13px\"><div style=\"display:flex;justify-content:space-between\"><span>Untaxed Amount:</span><span>$ 1,520.00</span></div><div style=\"display:flex;justify-content:space-between\"><span>Tax 15%:</span><span>$ 228.00</span></div><div style=\"display:flex;justify-content:space-between;font-weight:700\"><span>Total:</span><span>$ 1,748.00</span></div><div style=\"display:flex;justify-content:space-between;font-weight:700\"><span>Amount Due:</span><span>$ 1,748.00</span></div></div></div></div></div>"
@@ -19,7 +18,6 @@
   "options": [
    "Posting is refused",
    "Accounting Date moves after the lock date",
-   "It posts on the bill date",
    "It is excluded from the tax report"
   ],
   "answer": 1,
@@ -32,10 +30,9 @@
   "options": [
    "Outstanding Receipts",
    "Default receivable account",
-   "Bank Fees account",
    "Suspense Account"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Mỗi dòng sao kê ghi đối ứng tạm vào Suspense Account của bank journal; khi đối soát, dòng này được thay bằng tài khoản thật. Outstanding Receipts dùng cho payment đăng ký trước khi có sao kê.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/bank/reconciliation.html"
  },
@@ -45,7 +42,6 @@
   "options": [
    "Accrued Revenue Entry",
    "Draft invoices dated 31 March",
-   "Deferred revenue on products",
    "Generate Entries (Deferred Revenue)"
   ],
   "answer": 0,
@@ -58,8 +54,7 @@
   "options": [
    "Tax Group",
    "Label on Invoices",
-   "Tax Grids",
-   "Tax Scope"
+   "Tax Grids"
   ],
   "answer": 2,
   "explanation": "Tax report lấy số liệu từ Tax Grids gắn trên các dòng phân bổ Base và Tax của thuế; thiếu Tax Grids thì thuế không vào dòng nào của báo cáo. Tax Group chỉ ảnh hưởng cách hiển thị tổng trên hóa đơn.",
@@ -71,8 +66,7 @@
   "options": [
    "Groups lines with a subtotal",
    "Prints a zero-priced product",
-   "Is a never-printed internal note",
-   "Creates a separate delivery"
+   "Is a never-printed internal note"
   ],
   "answer": 0,
   "explanation": "Section là dòng tiêu đề nhóm các dòng sản phẩm bên dưới; trên PDF báo giá, Odoo in subtotal cho từng section. Section không phải sản phẩm và không tách phiếu giao hàng; dòng in nghiêng mới là note.",
@@ -85,10 +79,9 @@
   "options": [
    "Fixed Price copied from Retail",
    "Discount 10% on Sales Price",
-   "Formula based on Cost",
    "Discount 10% on Retail"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Rule loại Discount có thể lấy một pricelist khác làm cơ sở (10% trên Retail), nên giá Partners luôn bám theo Retail. Fixed Price phải sửa tay mỗi khi Retail đổi.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/sales/products_prices/prices/pricing.html"
  },
@@ -98,8 +91,7 @@
   "options": [
    "Task",
    "Project",
-   "Project & Task",
-   "Nothing"
+   "Project & Task"
   ],
   "answer": 2,
   "explanation": "'Project & Task' tạo một project mới cho sales order và một task cho dòng dịch vụ. 'Task' chỉ tạo task trong project có sẵn, còn 'Project' chỉ tạo project mà không tạo task cho dòng.",
@@ -111,10 +103,9 @@
   "options": [
    "Promotions",
    "Discount Code",
-   "Buy X Get Y",
    "Next Order Coupons"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'Next Order Coupons' phát coupon khi đơn đạt điều kiện để khách dùng ở lần mua sau. Promotions, Discount Code và Buy X Get Y đều giảm ngay trên đơn hiện tại.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/sales/products_prices/loyalty_discount.html"
  },
@@ -133,12 +124,11 @@
   "subject": "Purchase",
   "question": "In the image, which orders still have something to bill?",
   "options": [
-   "P00031 and P00033",
    "Only P00033",
    "P00031, P00032 and P00034",
    "P00032 and P00034"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Billing Status 'Waiting Bills' nghĩa là còn số lượng cần lập bill, đó là P00032 và P00034. 'Fully Billed' đã bill đủ, còn 'Nothing to Bill' chưa có gì để bill.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html",
   "image": "<div class=\"ox\"><div class=\"ox-nav\"><span class=\"ox-app\">Purchase</span><span>Orders</span><span>Products</span><span>Reporting</span><span>Configuration</span></div><div class=\"ox-cp\"><div><span class=\"ox-btn ox-primary\">New</span><span class=\"ox-bc\"><b>Purchase Orders</b></span></div><div><span class=\"ox-search\">Search...</span><span class=\"ox-views\"><span class=\"on\">☰</span><span>▦</span></span></div></div><table class=\"ox-list\"><thead><tr><th>Reference</th><th>Confirmation Date</th><th>Vendor</th><th>Buyer</th><th class=\"n\">Total</th><th>Billing Status</th></tr></thead><tbody><tr><td>P00031</td><td>03/04/2025</td><td>Wood Corner</td><td>Mitchell Admin</td><td class=\"n\">$ 4,250.00</td><td><span class=\"ox-badge ok\">Fully Billed</span></td></tr><tr><td>P00032</td><td>03/11/2025</td><td>Ready Mat</td><td>Marc Demo</td><td class=\"n\">$ 1,380.00</td><td><span class=\"ox-badge info\">Waiting Bills</span></td></tr><tr><td>P00033</td><td>03/18/2025</td><td>Azure Interior</td><td>Mitchell Admin</td><td class=\"n\">$ 760.00</td><td><span class=\"ox-mu\">Nothing to Bill</span></td></tr><tr><td>P00034</td><td>03/25/2025</td><td>Gemini Furniture</td><td>Marc Demo</td><td class=\"n\">$ 2,915.00</td><td><span class=\"ox-badge info\">Waiting Bills</span></td></tr></tbody></table></div>"
@@ -149,8 +139,7 @@
   "options": [
    "Days to Receive",
    "Effective Days To Arrival",
-   "Days to Confirm",
-   "Average Receipt Delay in Days"
+   "Days to Confirm"
   ],
   "answer": 1,
   "explanation": "'Effective Days To Arrival' tính từ ngày đặt hàng đến ngày phiếu nhập được validate. 'Days to Receive' dựa trên ngày dự kiến, còn 'Days to Confirm' đo thời gian đến khi xác nhận PO.",
@@ -161,7 +150,6 @@
   "question": "Which field makes a vendor's new RFQs default to USD?",
   "options": [
    "Supplier Currency",
-   "Pricelist on the contact",
    "Purchase journal currency",
    "Fiscal position"
   ],
@@ -184,12 +172,11 @@
   "subject": "Spreadsheet",
   "question": "Which spreadsheet formula returns a pivot header label, such as a customer name?",
   "options": [
-   "=PIVOT.VALUE",
    "=PIVOT.HEADER",
    "=ODOO.LIST.HEADER",
    "=PIVOT.POSITION"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "PIVOT.HEADER trả về nhãn tiêu đề của pivot cho một giá trị dimension (ví dụ tên khách hàng). PIVOT.VALUE trả về giá trị measure, còn ODOO.LIST.HEADER dành cho list.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/productivity/spreadsheet/work_with_data/functions.html"
  },
@@ -199,8 +186,7 @@
   "options": [
    "Every account",
    "The default receivable account",
-   "All receivable and payable",
-   "All bank and cash accounts"
+   "All receivable and payable"
   ],
   "answer": 2,
   "explanation": "Khi bỏ trống account_codes, ODOO.RESIDUAL dùng tất cả tài khoản receivable và payable để tính số dư còn lại. Nó không lấy toàn bộ hệ thống tài khoản.",
@@ -222,11 +208,10 @@
   "question": "In the image, what does clicking the button at marker 1 do?",
   "options": [
    "Orders now, keeps trigger Manual",
-   "Sets Auto, orders nothing yet",
    "Sets Auto and orders 22 units",
    "Hides the line until next run"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Nút Automate đổi Trigger sang Auto rồi đặt hàng ngay số lượng To Order (22); về sau scheduler tự bổ sung. Nút Order chỉ đặt hàng một lần và giữ trigger Manual.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.html",
   "image": "<div class=\"ox\"><div class=\"ox-nav\"><span class=\"ox-app\">Inventory</span><span>Overview</span><span>Operations</span><span>Products</span><span>Reporting</span><span>Configuration</span></div><div class=\"ox-cp\"><div><span class=\"ox-btn ox-primary\">New</span><span class=\"ox-bc\"><b>Replenishment</b></span></div><div><span class=\"ox-search\"><span class=\"ox-facet\">To Reorder</span><span class=\"ox-facet\">Not Snoozed</span>Search...</span></div></div><table class=\"ox-list\"><thead><tr><th>Product</th><th>Location</th><th class=\"n\">On Hand</th><th class=\"n\">Forecast</th><th class=\"n\">Min</th><th class=\"n\">Max</th><th class=\"n\">To Order</th><th>UoM</th><th></th></tr></thead><tbody><tr><td>[FURN_0269] Office Chair Black</td><td>WH/Stock</td><td class=\"n\">3.00</td><td class=\"n\" style=\"color:#d44c59\">-2.00</td><td class=\"n\">5.00</td><td class=\"n\">20.00</td><td class=\"n\">22.00</td><td>Units</td><td style=\"white-space:nowrap\"><span class=\"ox-btn ox-link\" style=\"padding:2px 4px\">Order</span><span class=\"ox-btn ox-link\" style=\"padding:2px 4px\">Automate</span><span class=\"ox-mark\">1</span><span class=\"ox-btn ox-link\" style=\"padding:2px 4px;color:#c27c0e\">Snooze</span></td></tr><tr><td>[FURN_8900] Drawer Black</td><td>WH/Stock</td><td class=\"n\">0.00</td><td class=\"n\">1.00</td><td class=\"n\">4.00</td><td class=\"n\">10.00</td><td class=\"n\">9.00</td><td>Units</td><td style=\"white-space:nowrap\"><span class=\"ox-btn ox-link\" style=\"padding:2px 4px\">Order</span><span class=\"ox-btn ox-link\" style=\"padding:2px 4px\">Automate</span><span class=\"ox-btn ox-link\" style=\"padding:2px 4px;color:#c27c0e\">Snooze</span></td></tr><tr><td>[FURN_7800] Desk Combination</td><td>WH/Stock</td><td class=\"n\">2.00</td><td class=\"n\">2.00</td><td class=\"n\">3.00</td><td class=\"n\">8.00</td><td class=\"n\">6.00</td><td>Units</td><td style=\"white-space:nowrap\"><span class=\"ox-btn ox-link\" style=\"padding:2px 4px\">Order</span><span class=\"ox-btn ox-link\" style=\"padding:2px 4px\">Automate</span><span class=\"ox-btn ox-link\" style=\"padding:2px 4px;color:#c27c0e\">Snooze</span></td></tr></tbody></table></div>"
@@ -237,10 +222,9 @@
   "options": [
    "31 March",
    "5 April",
-   "6 March",
    "26 March"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Expiration Date của lot = 1/3 + 30 ngày = 31/3; Removal Date được tính lùi từ Expiration Date: 31/3 − 5 = 26/3. 6/3 sai vì Removal Date không cộng từ ngày nhận.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/product_management/product_tracking/expiration_dates.html"
  },
@@ -249,7 +233,6 @@
   "question": "How should crates that are emptied at packing and reused be set up?",
   "options": [
    "Package Use: Reusable Box",
-   "Package Use: Disposable Box",
    "A 'Crates' Storage Category",
    "A 'Crate' product packaging"
   ],
@@ -263,10 +246,9 @@
   "options": [
    "Products",
    "Warehouses",
-   "Packagings",
    "Product Categories"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Phải tick 'Product Categories' trong Applicable On của route rồi thêm route vào trường Routes của category. Tick 'Products' chỉ cho chọn route trên từng sản phẩm.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/use_routes.html"
  },
@@ -274,12 +256,11 @@
   "subject": "Inventory",
   "question": "Which scrap order option triggers replenishment of the scrapped quantity?",
   "options": [
-   "Create Reordering Rule",
    "Replenish Quantities",
    "Propagate cancellation",
    "Scrap Location"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "Ô 'Replenish Quantities' trên scrap order kích hoạt bổ sung hàng cho lượng đã hủy khi validate. Các mục còn lại không phải tùy chọn của scrap order cho việc này.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/scrap_inventory.html"
  },
@@ -289,8 +270,7 @@
   "options": [
    "Expected after the MO start",
    "Expected before the MO start",
-   "No incoming supply",
-   "The MO is late"
+   "No incoming supply"
   ],
   "answer": 0,
   "explanation": "'Exp <ngày>' màu đỏ nghĩa là linh kiện đang về nhưng sau ngày Start của MO; màu cam là kịp trước ngày Start. 'Not Available' mới là khi không có nguồn hàng nào đang về.",
@@ -303,8 +283,7 @@
   "options": [
    "89%",
    "80%",
-   "90%",
-   "72%"
+   "90%"
   ],
   "answer": 2,
   "explanation": "OEE = productive / (productive + loss) = 72 / (72 + 8) = 90%. 89% là kết quả sai khi lấy 1 − 8/72.",
@@ -316,7 +295,6 @@
   "options": [
    "20",
    "40",
-   "16",
    "10"
   ],
   "answer": 0,
@@ -329,8 +307,7 @@
   "options": [
    "Produce All",
    "Split",
-   "Produce",
-   "Validate"
+   "Produce"
   ],
   "answer": 2,
   "explanation": "Khi số lượng đang sản xuất khác 0 và khác tổng, nút 'Produce All' đổi thành 'Produce', chỉ xác nhận 6 đơn vị (kèm đề xuất backorder). 'Produce All' chỉ hiện khi số lượng đang sản xuất bằng 0 hoặc bằng toàn bộ.",
@@ -342,7 +319,6 @@
   "options": [
    "Session open for too long",
    "Cash count difference too large",
-   "Closing started, not confirmed",
    "Orders not yet synchronised"
   ],
   "answer": 0,
@@ -356,8 +332,7 @@
   "options": [
    "Tax-Exempt fiscal position",
    "Tax-Excluded Price",
-   "Flexible Taxes",
-   "Default Sales Tax"
+   "Flexible Taxes"
   ],
   "answer": 1,
   "explanation": "Product Prices = 'Tax-Excluded Price' hiển thị giá chưa thuế trên PoS và phiếu. Flexible Taxes đổi fiscal position, tức đổi loại thuế áp dụng chứ không đổi cách hiển thị.",
@@ -369,10 +344,9 @@
   "options": [
    "QR menu",
    "QR menu + Ordering",
-   "Disable",
    "Kiosk"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Chế độ Kiosk dành cho màn hình tự phục vụ đặt tại cửa hàng, khách tự gọi món và thanh toán. 'QR menu + Ordering' là khách dùng điện thoại quét mã QR tại bàn.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale/self_order.html"
  },
@@ -382,7 +356,6 @@
   "options": [
    "Track orders edits",
    "Closing Entry by product",
-   "Margins & Costs",
    "Default Sales Tax"
   ],
   "answer": 1,
@@ -395,7 +368,6 @@
   "options": [
    "Activity due today",
    "Activity overdue",
-   "No activity scheduled",
    "Team activity report"
   ],
   "answer": 0,
@@ -407,12 +379,11 @@
   "subject": "CRM",
   "question": "A salesperson on leave must stay in the team but receive no leads from Rule-Based Assignment. What should be done?",
   "options": [
-   "Archive the user",
    "Remove them from the team",
    "Disable Rule-Based Assignment",
    "Tick 'Skip auto assignment'"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'Skip auto assignment' trên bản ghi thành viên đội loại người này khỏi phân bổ tự động mà vẫn giữ họ trong đội. Tắt Rule-Based Assignment sẽ dừng phân bổ cho cả công ty.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/crm/track_leads/lead_scoring.html"
  },
@@ -422,7 +393,6 @@
   "options": [
    "Automatic Assignment",
    "Merge",
-   "Set as Salesperson",
    "Add the reseller as a follower"
   ],
   "answer": 0,
@@ -433,12 +403,11 @@
   "subject": "CRM",
   "question": "With Rule-Based Assignment, where do you limit a team to leads from Belgium?",
   "options": [
-   "The lead's Sales Team field",
    "The team's Domain",
    "A team-specific stage",
    "Lead Mining settings"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "Form Sales Team (khi bật Rule-Based Assignment) có trường Domain: chỉ lead thỏa điều kiện mới được phân cho đội. Lead Mining chỉ dùng để mua lead mới.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/crm/track_leads/lead_scoring.html"
  },
@@ -448,8 +417,7 @@
   "options": [
    "1",
    "3",
-   "2",
-   "4"
+   "2"
   ],
   "answer": 2,
   "explanation": "Tin Unicode chứa tối đa 70 ký tự mỗi SMS, vượt quá thì chia phần 67 ký tự, nên 100 ký tự = 2 SMS. Chỉ tin GSM7 mới có giới hạn 160 ký tự.",
@@ -460,11 +428,10 @@
   "question": "Where are unsubscribe reasons with a free comment configured?",
   "options": [
    "Mailing list form",
-   "Email Marketing settings",
    "Surveys app",
    "Optout Reasons ‣ Ask For Feedback"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Email Marketing ‣ Configuration ‣ Optout Reasons chứa danh sách lý do trên trang hủy đăng ký; lý do có 'Ask For Feedback' hiện ô nhập nhận xét. Settings và mailing list không có cấu hình này.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/email_marketing.html"
  },
@@ -472,12 +439,11 @@
   "subject": "Marketing",
   "question": "Which Events setting publishes talks with speakers and an agenda?",
   "options": [
-   "Advanced Sponsors",
    "Online Ticketing",
    "Tracks and Agenda",
    "Discussion Rooms"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "'Tracks and Agenda' cho phép tạo các bài nói với diễn giả, địa điểm và hiển thị lịch trình trên website sự kiện. Discussion Rooms chỉ tạo phòng thảo luận cho người tham dự.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/events.html"
  },
@@ -487,7 +453,6 @@
   "options": [
    "Double Opt-in",
    "Welcome Flow",
-   "Tag Hot Contacts",
    "Commercial prospection"
   ],
   "answer": 0,
@@ -498,12 +463,11 @@
   "subject": "Survey",
   "question": "In the image, a participant ticks CRM and Photoshop. What is the score?",
   "options": [
-   "50%",
    "0%",
    "40%",
    "20%"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Điểm = tổng điểm các đáp án đã chọn (5 + (−3) = 2) trên tổng điểm dương tối đa (5 + 5 = 10), tức 20%. Điểm âm phạt lựa chọn sai chứ không hủy cả câu.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/surveys/scoring.html",
   "image": "<div class=\"ox\"><div class=\"ox-nav\"><span class=\"ox-app\">Surveys</span><span>Surveys</span><span>Participations</span><span>Configuration</span></div><div class=\"ox-cp\"><div><span class=\"ox-bc\"><a>Surveys</a> / <a>Odoo Basics Quiz</a> / <b>Which of these are Odoo apps?</b></span></div><div></div></div><div class=\"ox-body\"><div class=\"ox-sheet\"><div class=\"ox-title\"><small>Question</small>Which of these are Odoo apps?</div><div class=\"ox-fields\"><div><div class=\"ox-f\"><span class=\"l\">Question Type</span><span class=\"v\">Multiple choice: multiple answers allowed</span></div></div><div><div class=\"ox-f\"><span class=\"l\">Survey</span><span class=\"v ro\">Odoo Basics Quiz</span></div></div></div><div class=\"ox-tabs\"><span class=\"on\">Answers</span><span>Description</span><span>Options</span></div><table class=\"ox-list\"><thead><tr><th>Choices</th><th>Correct</th><th class=\"n\">Score</th></tr></thead><tbody><tr><td>CRM</td><td><span class=\"ox-cb on\"></span></td><td class=\"n\">5.00</td></tr><tr><td>Inventory</td><td><span class=\"ox-cb on\"></span></td><td class=\"n\">5.00</td></tr><tr><td>Photoshop</td><td><span class=\"ox-cb\"></span></td><td class=\"n\">-3.00</td></tr><tr><td>Excel</td><td><span class=\"ox-cb\"></span></td><td class=\"n\">0.00</td></tr></tbody></table></div></div></div>"
@@ -536,8 +500,7 @@
   "options": [
    "Anyone with the URL",
    "Users in Authorized Groups",
-   "Visitors who enter a password",
-   "Website designers only"
+   "Visitors who enter a password"
   ],
   "answer": 1,
   "explanation": "Visibility = 'Restricted Group' giới hạn trang cho người dùng đăng nhập thuộc Authorized Groups (ở đây là Portal). Mật khẩu chỉ áp dụng khi Visibility = 'With Password'.",
@@ -550,8 +513,7 @@
   "options": [
    "Indexed",
    "Is Homepage",
-   "Track",
-   "In Menu"
+   "Track"
   ],
   "answer": 2,
   "explanation": "Chỉ trang bật 'Track' mới được ghi vào lịch sử trang đã xem của visitor. 'Indexed' chỉ ảnh hưởng công cụ tìm kiếm và sitemap.",
@@ -574,11 +536,10 @@
   "question": "Which redirect type renames a controller URL, e.g. /shop to /garden?",
   "options": [
    "301 Moved permanently",
-   "302 Moved temporarily",
    "404 Not Found",
    "308 Redirect / Rewrite"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'308 Redirect / Rewrite' đổi URL của controller (/shop → /garden): cả hai URL đều dùng được và /shop chuyển sang /garden. 301/302 chỉ chuyển hướng URL, không đổi route.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/websites/website/structure/pages.html"
  },
@@ -588,8 +549,7 @@
   "options": [
    "A text block on /shop",
    "Out-of-Stock Message",
-   "Sales Description",
-   "Delivery method description"
+   "Sales Description"
   ],
   "answer": 1,
   "explanation": "Trường 'Out-of-Stock Message' (tab Sales của sản phẩm) hiển thị trên trang sản phẩm khi hết hàng. Sales Description dùng trên báo giá/đơn hàng.",
@@ -600,7 +560,6 @@
   "question": "Where is the default product sort of /shop changed?",
   "options": [
    "Website editor: Default Sort",
-   "Website Settings",
    "Each product's Website Sequence",
    "eCommerce Categories"
   ],
@@ -626,8 +585,7 @@
   "options": [
    "Its latest project update",
    "Overdue tasks",
-   "Task ratings",
-   "Next milestone deadline"
+   "Task ratings"
   ],
   "answer": 0,
   "explanation": "Trạng thái màu trên thẻ dự án lấy từ Status của project update gần nhất; chưa có update thì hiện 'Set Status'. Nó không tính từ task trễ hạn hay rating.",
@@ -659,12 +617,11 @@
   "subject": "Timesheets",
   "question": "In the image, what does the action at marker 1 do?",
   "options": [
-   "Groups them under one row",
    "Sends them to the approver for validation",
    "Links them to one SO item",
    "Merges them into one 03:30 line"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Merge Timesheets mở wizard gộp các timesheet chưa validate thành một dòng với tổng thời gian 1:00 + 1:30 + 1:00 = 3:30. Đây không phải thao tác nhóm hiển thị hay gửi duyệt.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/services/timesheets.html",
   "image": "<div class=\"ox\"><div class=\"ox-nav\"><span class=\"ox-app\">Timesheets</span><span>Timesheets</span><span>To Validate</span><span>Reporting</span><span>Configuration</span></div><div class=\"ox-cp\"><div><span class=\"ox-btn ox-primary\">New</span><span class=\"ox-bc\"><b>My Timesheets</b></span><span class=\"ox-badge info\">3 selected</span><span style=\"position:relative\"><span class=\"ox-btn\">⚙ Actions</span><div style=\"position:absolute;top:28px;left:0;z-index:2;background:#fff;border:1px solid #d8dadd;border-radius:4px;box-shadow:0 4px 12px rgb(0 0 0 / .12);padding:4px 0;width:180px\"><div style=\"padding:3px 12px\">Export</div><div style=\"padding:3px 12px\">Duplicate</div><div style=\"padding:3px 12px\">Delete</div><div style=\"padding:3px 12px;background:#e6f2f3\">Merge Timesheets <span class=\"ox-mark\">1</span></div></div></span></div><div><span class=\"ox-search\"><span class=\"ox-facet\">My Timesheets</span>Search...</span><span class=\"ox-views\"><span>▦</span><span class=\"on\">☰</span><span>▤</span></span></div></div><div style=\"padding:10px 14px 70px;background:#f9fafb\"><table class=\"ox-list\"><thead><tr><th><span class=\"ox-cb\"></span></th><th>Date</th><th>Project</th><th>Task</th><th>Description</th><th class=\"n\">Time Spent</th></tr></thead><tbody><tr class=\"sel\"><td><span class=\"ox-cb on\"></span></td><td>11/20/2026</td><td>Office Design</td><td>Room 1: Decoration</td><td>Measurements</td><td class=\"n\">01:00</td></tr><tr class=\"sel\"><td><span class=\"ox-cb on\"></span></td><td>11/20/2026</td><td>Office Design</td><td>Room 1: Decoration</td><td>Material selection</td><td class=\"n\">01:30</td></tr><tr class=\"sel\"><td><span class=\"ox-cb on\"></span></td><td>11/20/2026</td><td>Office Design</td><td>Room 1: Decoration</td><td>Call with supplier</td><td class=\"n\">01:00</td></tr><tr><td><span class=\"ox-cb\"></span></td><td>11/19/2026</td><td>Research &amp; Development</td><td>Planning</td><td>Sprint review</td><td class=\"n\">02:00</td></tr></tbody><tfoot><tr><td></td><td></td><td></td><td></td><td></td><td class=\"n\">05:30</td></tr></tfoot></table></div></div>"
@@ -686,7 +643,6 @@
   "options": [
    "Billed on Milestones",
    "Billed at a Fixed price",
-   "Billed on Timesheets",
    "Non-Billable"
   ],
   "answer": 0,
@@ -697,12 +653,11 @@
   "subject": "HR",
   "question": "In the image, what happens to the indicator at marker 1 after a stage change?",
   "options": [
-   "It stays green",
    "It resets to grey",
    "It turns red (Blocked)",
    "It disappears"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "Chấm màu là kanban state của application; mỗi khi đổi stage, Odoo đặt lại về xám (In Progress). Màu đỏ (Blocked) chỉ được đặt thủ công.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/hr/recruitment.html",
   "image": "<div class=\"ox\"><div class=\"ox-nav\"><span class=\"ox-app\">Recruitment</span><span>Applications</span><span>Reporting</span><span>Configuration</span></div><div class=\"ox-cp\"><div><span class=\"ox-btn ox-primary\">New</span><span class=\"ox-bc\"><a>Job Positions</a> / <b>Experienced Developer</b></span></div><div><span class=\"ox-search\">Search...</span><span class=\"ox-views\"><span class=\"on\">▦</span><span>☰</span><span>▤</span></span></div></div><div class=\"ox-kanban\"><div class=\"ox-col\"><div class=\"ox-colh\">New <small>1</small></div><div class=\"ox-card\"><div class=\"t\">Kelly Wallant</div><div class=\"s\">Experienced Developer</div><div class=\"foot\"><span><span class=\"ox-stars\">★★★</span><span class=\"ox-act none\"></span></span><span><span class=\"ox-dot\"></span><span class=\"ox-av\">MA</span></span></div></div></div><div class=\"ox-col\"><div class=\"ox-colh\">Initial Qualification <small>2</small></div><div class=\"ox-card\"><div class=\"t\">Enrique Jones</div><div class=\"s\">Experienced Developer</div><div><span class=\"ox-tag c4\">Experienced</span></div><div class=\"foot\"><span><span class=\"ox-stars\"><b>★★</b>★</span><span class=\"ox-act planned\"></span></span><span><span class=\"ox-dot ok\"></span><span class=\"ox-mark\">1</span><span class=\"ox-av\">MA</span></span></div></div><div class=\"ox-card\"><div class=\"t\">Johan Duck</div><div class=\"s\">Experienced Developer</div><div class=\"foot\"><span><span class=\"ox-stars\"><b>★</b>★★</span><span class=\"ox-act late\"></span></span><span><span class=\"ox-dot bad\"></span><span class=\"ox-av\">MA</span></span></div></div></div><div class=\"ox-col\"><div class=\"ox-colh\">First Interview <small>0</small></div></div></div></div>"
@@ -713,10 +668,9 @@
   "options": [
    "Allow Negative Cap",
    "Supporting Document",
-   "Kind of Time Off: Worked Time",
    "Public Holiday Included"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'Public Holiday Included' trên time off type tính cả ngày lễ vào thời lượng nghỉ. Allow Negative Cap cho phép số dư âm, Supporting Document cho đính kèm giấy tờ.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/hr/time_off.html"
  },
@@ -746,12 +700,11 @@
   "subject": "Studio",
   "question": "In the image, what do users see after clicking 'Mark as Done'?",
   "options": [
-   "A confirmation dialog",
    "A Rainbow Man animation",
    "A chatter note",
    "A ribbon on the form until archived"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "Rainbow Effect trên nút kiểu object hiện Rainbow Man với thông điệp đã cấu hình sau khi action chạy xong. Nó không phải hộp thoại xác nhận hay ghi chú chatter.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio/views.html",
   "image": "<div class=\"ox\"><div class=\"ox-nav\" style=\"background:#714b67\"><span class=\"ox-app\" style=\"color:#fff\">Studio</span><span style=\"color:#fff\">Views</span><span style=\"color:#fff\">Reports</span><span style=\"color:#fff\">Automations</span><span style=\"color:#fff\">Webhooks</span><span style=\"color:#fff\">Access Control</span><span style=\"color:#fff;margin-left:auto\">Close</span></div><div style=\"display:flex\"><div style=\"flex:1;padding:10px 12px;background:#f9fafb;min-width:0\"><div class=\"ox-bar\"><div><span class=\"ox-btn ox-primary ox-hl\">Mark as Done</span><span class=\"ox-btn\">Cancel</span></div><div class=\"ox-status\"><span class=\"on\">New</span><span>In Progress</span><span>Done</span></div></div><div class=\"ox-sheet\"><div class=\"ox-title\"><small>Repair</small>Broken office chair</div><div class=\"ox-fields\"><div><div class=\"ox-f\"><span class=\"l\">Contact</span><span class=\"v\">Gemini Furniture</span></div><div class=\"ox-f\"><span class=\"l\">Responsible</span><span class=\"v\">Marc Demo</span></div></div><div><div class=\"ox-f\"><span class=\"l\">Date</span><span class=\"v\">11/23/2026</span></div></div></div></div></div><div style=\"width:260px;flex:none;border-left:1px solid #d8dadd;background:#f9fafb;padding:10px 12px;font-size:12px\"><div class=\"ox-tabs\" style=\"margin-top:0\"><span>Add</span><span>View</span><span class=\"on\">Properties</span></div><div style=\"display:grid;gap:7px\"><div><b>Approvals</b><div class=\"ox-teal\">+ Add an approval step</div></div><div><b>Rainbow Man</b></div><div><span class=\"ox-cb on\"></span> Rainbow Effect <span class=\"ox-mark\">1</span></div><div><b>Message</b><div style=\"border:1px solid #d8dadd;background:#fff;border-radius:3px;padding:2px 6px;margin-top:2px\">Repair completed!</div></div><div><b>Fadeout Speed</b><div style=\"border:1px solid #d8dadd;background:#fff;border-radius:3px;padding:2px 6px;margin-top:2px\">Medium</div></div><div><b>Label</b><div style=\"border:1px solid #d8dadd;background:#fff;border-radius:3px;padding:2px 6px;margin-top:2px\">Mark as Done</div></div></div></div></div></div>"
@@ -760,12 +713,11 @@
   "subject": "Studio",
   "question": "Which is NOT a default stage of a Studio model with Pipeline stages?",
   "options": [
-   "New",
    "In Progress",
    "Done",
    "Blocked"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Pipeline stages tạo ba stage mặc định New, In Progress, Done. Blocked là một giá trị của Kanban State, không phải stage.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio/models_modules_apps.html"
  },
@@ -784,12 +736,11 @@
   "subject": "Studio",
   "question": "Which automation trigger fires when a record is archived?",
   "options": [
-   "Stage is set to",
    "On archived",
    "On UI change",
    "After last update"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "Odoo 18 có trigger 'On archived' chạy khi trường active chuyển sang False. 'On UI change' chỉ chạy khi sửa trường trên form, chưa lưu.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio/automated_actions.html"
  },
@@ -799,10 +750,9 @@
   "options": [
    "Filter Rules",
    "Automations",
-   "Views",
    "Access Control"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Menu Access Control của Studio mở danh sách quyền truy cập (ir.model.access) của model theo nhóm. Filter Rules quản lý bộ lọc đã lưu, không phải quyền.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio.html"
  }

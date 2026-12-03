@@ -44,8 +44,8 @@ a{color:var(--accent)}
 .hero{display:grid;gap:14px;max-width:760px}
 .hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.02em}
 .hero p{margin:0;color:var(--muted);max-width:62ch}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.rules div{background:var(--surface);padding:16px 18px;display:grid;gap:4px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rules div{background:var(--surface);padding:16px 18px;display:grid;gap:4px;align-content:start;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
 .rules b{font-family:var(--f-mono);font-size:22px}
 .rules .plus{color:var(--ok)} .rules .minus{color:var(--bad)}
 .sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -148,6 +148,32 @@ td .stack{margin:0;width:140px}
 .explain{background:var(--sunk);border-radius:8px;padding:12px 14px;font-size:14px}
 .explain b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .empty{color:var(--muted);padding:20px;text-align:center}
+.rv li.idk{border-color:var(--muted);background:var(--sunk)}
+.modesw{display:flex;flex-wrap:wrap;gap:6px 16px;padding-left:16px;border-left:1px solid var(--line)}
+.shot-in img.shot-real{display:block;max-width:100%;height:auto}
+
+/* ---------- Giao diện giống đề thật (khảo sát Odoo) ---------- */
+.sv{padding-block:24px 56px;display:grid;gap:16px;max-width:880px}
+.sv-title{font-family:var(--f-body);font-weight:700;font-size:clamp(26px,4vw,40px);letter-spacing:-.01em}
+.sv-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:15px;color:var(--muted)}
+.sv-crumbs button{border:0;background:none;padding:2px 0;color:var(--muted);font:inherit;cursor:pointer}
+.sv-crumbs button.done{color:var(--accent)}
+.sv-crumbs button.on{color:var(--fg);font-weight:600}
+.sv-crumbs button:hover{text-decoration:underline}
+.sv-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sv-sec{font-family:var(--f-body);font-weight:600;font-size:28px;padding:24px 44px;border-bottom:1px solid var(--line);background:var(--bg)}
+.sv-body{padding:12px 44px 8px;display:grid}
+.sv-q{border:0;margin:0;padding:22px 0;display:grid;gap:12px;min-width:0}
+.sv-q legend{font-weight:600;font-size:18px;line-height:1.4;padding:0;margin-bottom:4px;float:left;width:100%}
+.sv-q legend+*{clear:both}
+.sv-n{color:var(--muted);font-weight:500}
+.sv-opts{display:grid;gap:8px}
+.sv-opt{display:flex;gap:10px;align-items:flex-start;padding:9px 14px;border-radius:6px;background:var(--sunk);cursor:pointer;line-height:1.45}
+.sv-opt input{margin:3px 0 0;accent-color:var(--accent);flex:none}
+.sv-opt:hover{outline:1px solid var(--line)}
+.sv-opt.sel{background:var(--accent-soft);outline:1px solid var(--accent)}
+.sv-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px 44px;border-top:1px solid var(--line)}
+@media (max-width:600px){.sv-sec,.sv-body,.sv-foot{padding-left:18px;padding-right:18px}.sv-sec{font-size:22px}}
 
 /* ---------- Ảnh chụp giao diện mô phỏng (câu hỏi có hình) ----------
    Luôn hiển thị như ảnh chụp màn hình Odoo sáng, không đổi theo theme trang. */
@@ -275,14 +301,23 @@ table.ox-list{border-collapse:collapse;width:100%;background:#fff;font-size:13px
 const QBANK = /*__QBANK__*/[];
 // Đề 1–3: đầy đủ như đề thật; Đề 4–12: rút gọn một nửa (số câu, thời gian, điểm đạt)
 const FORMATS = [
+  {key:"sample", name:"Đề mẫu chính thức", sets:[0], minutes:25, note:"30 câu của Odoo Certification Sample Test, giữ nguyên câu chữ, ảnh chụp và thứ tự phân hệ; có đáp án và giải thích."},
   {key:"full", name:"Đề đầy đủ", sets:[1,2,3], minutes:90, note:"Đúng thể lệ đề thật."},
   {key:"half", name:"Đề rút gọn", sets:[4,5,6,7,8,9,10,11,12], minutes:45, note:"Một nửa số câu, thời gian và số điểm cần đạt."}
 ];
-const fmtOf = n => FORMATS.find(f=>f.sets.includes(n)) || FORMATS[0];
+const fmtOf = n => FORMATS.find(f=>f.sets.includes(n)) || FORMATS[1];
 const durOf = n => fmtOf(n).minutes*60; // giây
 const PASS = 0.70;
-const SUBJECT_ORDER = ["Website","eCommerce","Survey","Marketing","CRM","Sales","Purchase","Project","Timesheets","Accounting","Inventory","Manufacturing","HR","Spreadsheet","Point of Sale","Studio"];
+const SUBJECT_ORDER = ["Introduction","Website","eCommerce","Survey","Marketing","CRM","Sales","Purchase","Project","Timesheets","Accounting","Inventory","Manufacturing","HR","Spreadsheet","Point of Sale","Studio"];
 const KEYS = "ABCDE";
+const IDK = -1;                     // lựa chọn "I don't know." có ở mọi câu như đề thật: 0 điểm
+const IDK_TEXT = "I don't know.";
+// Thứ tự trang theo đề mẫu chính thức; các phân hệ khác xếp sau
+const SECTIONS = ["Introduction","CRM","Inventory","Manufacturing","Website / eCommerce","HR","Timesheets","Project","Accounting","Purchase","Sales","Survey","Marketing","Spreadsheet","Point of Sale","Studio"];
+const sectionOf = subj => (subj==="Website"||subj==="eCommerce") ? "Website / eCommerce" : subj;
+const sectionRank = sec => { const i = SECTIONS.indexOf(sec); return i < 0 ? 99 : i; };
+const isAns = a => a!==undefined;   // đã chọn (kể cả I don't know)
+const figHtml = q => !q.image ? "" : `<figure class="shot"><div class="shot-in">${q.image}</div><figcaption>${q.image.includes("shot-real") ? "Ảnh chụp màn hình trong đề mẫu chính thức của Odoo" : "Hình minh họa giao diện Odoo 18 (mô phỏng)"}</figcaption></figure>`;
 const app = document.getElementById("app");
 const store = {
   get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
@@ -294,8 +329,10 @@ const fmt = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s/60), x
 const num = n => (Math.round(n*10)/10).toLocaleString("vi-VN");
 function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 const setQs = n => QBANK.map((q,i)=>({...q,id:i})).filter(q=>q.set===n);
-// Khóa ổn định cho từng câu (băm nội dung câu hỏi) để lịch sử vẫn mở lại đúng câu dù thứ tự QBANK thay đổi
-const qkey = q => { let h = 5381; for(const ch of q.question) h = (h*33 ^ ch.codePointAt(0)) >>> 0; return h.toString(36); };
+const setName = n => n===0 ? "Đề mẫu Odoo" : "Đề số "+n;
+// Khóa ổn định cho từng câu (băm câu hỏi + các lựa chọn): lịch sử mở lại đúng câu dù thứ tự QBANK thay đổi,
+// còn câu đã sửa lựa chọn thì không ghép nhầm với đáp án đã chọn trước đây
+const qkey = q => { let h = 5381; for(const ch of q.question+"\u0001"+q.options.join("\u0001")) h = (h*33 ^ ch.codePointAt(0)) >>> 0; return h.toString(36); };
 const KIDX = new Map(QBANK.map((q,i)=>[qkey(q), i]));
 const dtfmt = t => new Date(t).toLocaleString("vi-VN", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"});
 
@@ -306,29 +343,33 @@ let tick = null;
 function renderStart(){
   clearInterval(tick);
   const saved = store.get("o18_active");
-  const opt = store.get("o18_opts") || {shufQ:true, shufO:true};
+  const opt = store.get("o18_opts") || {shufQ:true, shufO:true, mode:"real"};
   const subs = SUBJECT_ORDER.filter(s => QBANK.some(q=>q.subject===s));
   let html = `<div class="wrap start">
     <div class="hero">
       <span class="label">Đề thi thử · Odoo 18.0</span>
       <h1>Odoo 18 Functional Certification — luyện thi</h1>
-      <p>Mô phỏng đúng thể lệ kỳ thi chứng chỉ chức năng Odoo 18: 125 câu, 1,5 giờ, có điểm trừ khi trả lời sai. Thêm 9 đề rút gọn 45 phút để luyện nhanh; từ Đề 7 có câu hỏi kèm hình ảnh giao diện như đề thật. Câu hỏi bằng tiếng Anh như đề thật; sau khi nộp bài bạn sẽ thấy thống kê theo phân hệ và lời giải thích từng câu bằng tiếng Việt.</p>
+      <p>Mô phỏng đúng thể lệ kỳ thi chứng chỉ chức năng Odoo 18: 125 câu, 1,5 giờ, có điểm trừ khi trả lời sai. Có đề mẫu chính thức của Odoo kèm đáp án và 9 đề rút gọn 45 phút để luyện nhanh (từ Đề 7 có câu hỏi kèm hình). Giao diện mặc định giống đề thật: chia trang theo phân hệ, câu nào cũng có lựa chọn "I don’t know.". Câu hỏi bằng tiếng Anh như đề thật; sau khi nộp bài bạn sẽ thấy thống kê theo phân hệ và lời giải thích từng câu bằng tiếng Việt.</p>
     </div>
     <div class="rules">
 ${FORMATS.map(f=>{ const n=setQs(f.sets[0]).length; return `<div><span class="label">${f.name}</span><b>${n} câu · ${f.minutes}′</b><span class="label" style="text-transform:none;letter-spacing:0">Đạt từ ${num(n*PASS)} điểm</span></div>`; }).join("")}
       <div><span class="label">Trả lời đúng</span><b class="plus">+1</b></div>
       <div><span class="label">Trả lời sai</span><b class="minus">−0,5</b></div>
-      <div><span class="label">Bỏ trống</span><b>0</b></div>
+      <div><span class="label">I don't know / bỏ trống</span><b>0</b></div>
       <div><span class="label">Điểm đạt</span><b>≥ 70%</b></div>
     </div>`;
   if(saved && saved.end > Date.now()){
     const a = Object.keys(saved.ans).length;
-    html += `<div class="resume"><div><b>Bạn đang làm dở Đề ${saved.set}</b> · đã trả lời ${a}/${saved.order.length} câu · còn ${fmt((saved.end-Date.now())/1000)}</div>
+    html += `<div class="resume"><div><b>Bạn đang làm dở ${setName(saved.set)}</b> · đã trả lời ${a}/${saved.order.length} câu · còn ${fmt((saved.end-Date.now())/1000)}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="discard">Bỏ bài này</button><button class="btn primary" id="resume">Làm tiếp</button></div></div>`;
   } else if(saved){ finish(saved, true); return; }
   html += `<div class="opts">
       <label><input type="checkbox" id="shufQ" ${opt.shufQ?"checked":""}> Xáo trộn thứ tự câu hỏi</label>
       <label><input type="checkbox" id="shufO" ${opt.shufO?"checked":""}> Xáo trộn thứ tự đáp án</label>
+      <span class="modesw" role="radiogroup" aria-label="Giao diện làm bài">
+        <label><input type="radio" name="mode" id="modeReal" value="real" ${opt.mode!=="practice"?"checked":""}> Giao diện giống đề thật</label>
+        <label><input type="radio" name="mode" id="modePractice" value="practice" ${opt.mode==="practice"?"checked":""}> Luyện từng câu</label>
+      </span>
       <button class="btn" id="histbtn" style="margin-left:auto">Lịch sử làm bài (${(store.get("o18_hist")||[]).length})</button>
     </div>`;
   for(const f of FORMATS){
@@ -338,10 +379,10 @@ ${FORMATS.map(f=>{ const n=setQs(f.sets[0]).length; return `<div><span class="la
     const h = (store.get("o18_hist")||[]).filter(r=>r.set===n);
     const best = h.length ? h.reduce((a,b)=>b.pct>a.pct?b:a) : null;
     html += `<div class="set">
-      <span class="label">Bộ đề</span><h2>Đề số ${n}</h2>
+      <span class="label">Bộ đề</span><h2>${setName(n)}</h2>
       <div class="meta"><span>${qs.length} câu</span><span>${f.minutes} phút</span><span>Đạt ≥ ${num(qs.length*PASS)} điểm</span><span>${new Set(qs.map(q=>q.subject)).size} phân hệ</span>${qs.some(q=>q.image)?`<span>${qs.filter(q=>q.image).length} câu có hình</span>`:""}</div>
       <div class="hist">${best ? `Đã thi ${h.length} lần · tốt nhất <span class="${best.pct>=PASS*100?"pass":"fail"}">${num(best.pct)}%</span>` : "Chưa thi lần nào"}</div>
-      <button class="btn primary" data-start="${n}" ${qs.length?"":"disabled"}>Bắt đầu Đề ${n}</button>
+      <button class="btn primary" data-start="${n}" ${qs.length?"":"disabled"}>Bắt đầu</button>
     </div>`;
   }
   html += `</div></div>`;
@@ -351,8 +392,8 @@ ${FORMATS.map(f=>{ const n=setQs(f.sets[0]).length; return `<div><span class="la
     <p class="foot">Đề luyện tập tự soạn dựa trên tài liệu Odoo 18.0 (odoo.com/documentation/18.0) và khóa eLearning; không phải đề thi chính thức và không liên kết với Odoo S.A. Tiến độ bài làm chỉ được lưu trong trình duyệt này.</p>
   </div>`;
   app.innerHTML = html;
-  const saveOpt = () => store.set("o18_opts",{shufQ:document.getElementById("shufQ").checked, shufO:document.getElementById("shufO").checked});
-  app.querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=saveOpt);
+  const saveOpt = () => store.set("o18_opts",{shufQ:document.getElementById("shufQ").checked, shufO:document.getElementById("shufO").checked, mode:document.getElementById("modePractice").checked?"practice":"real"});
+  app.querySelectorAll(".opts input").forEach(c=>c.onchange=saveOpt);
   app.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{ saveOpt(); startExam(+b.dataset.start); });
   const r = document.getElementById("resume"); if(r) r.onclick=()=>{ S = saved; renderExam(); };
   const d = document.getElementById("discard"); if(d) d.onclick=()=>{ store.del("o18_active"); renderStart(); };
@@ -360,24 +401,36 @@ ${FORMATS.map(f=>{ const n=setQs(f.sets[0]).length; return `<div><span class="la
 }
 
 function startExam(n){
-  const opt = store.get("o18_opts") || {shufQ:true, shufO:true};
-  let qs = setQs(n);
-  if(opt.shufQ) qs = shuffle(qs);
-  S = { set:n, start:Date.now(), end:Date.now()+durOf(n)*1000,
+  const opt = store.get("o18_opts") || {shufQ:true, shufO:true, mode:"real"};
+  const mode = opt.mode==="practice" ? "practice" : "real";
+  const shufQ = opt.shufQ && n!==0, shufO = opt.shufO && n!==0;   // đề mẫu giữ nguyên thứ tự gốc
+  let qs = setQs(n), pages = null;
+  if(mode==="real"){
+    // Mỗi trang là một phân hệ theo thứ tự SECTIONS; trong trang có thể xáo câu
+    const secs = [...new Set(qs.map(q=>sectionOf(q.subject)))].sort((a,b)=>sectionRank(a)-sectionRank(b));
+    pages = secs.map(sec=>{ const g = qs.filter(q=>sectionOf(q.subject)===sec); return {title:sec, ids:(shufQ?shuffle(g):g).map(q=>q.id)}; });
+    qs = pages.flatMap(pg=>pg.ids.map(id=>({...QBANK[id], id})));
+  } else if(shufQ) qs = shuffle(qs);
+  S = { set:n, mode, pages, page:0, start:Date.now(), end:Date.now()+durOf(n)*1000,
         order: qs.map(q=>q.id),
-        perm: Object.fromEntries(qs.map(q=>[q.id, permFor(q, opt.shufO)])),
+        perm: Object.fromEntries(qs.map(q=>[q.id, permFor(q, shufO)])),
         ans:{}, flags:{}, cur:0 };
   save(); renderExam();
 }
 const save = () => S && store.set("o18_active", S);
-// Câu 2 lựa chọn (True/False, Yes/No) giữ nguyên thứ tự; câu khác xáo nếu người dùng bật
-function permFor(q, shuf){ const idx = q.options.map((_,i)=>i); return shuf && idx.length > 2 ? shuffle(idx) : idx; }
+// Câu 2 lựa chọn (True/False, Yes/No) và câu có "All/None of the above" giữ nguyên thứ tự; câu khác xáo nếu người dùng bật
+function permFor(q, shuf){
+  const idx = q.options.map((_,i)=>i);
+  const fixed = idx.length <= 2 || q.options.some(o=>/^(all|none) of the above/i.test(o));
+  return shuf && !fixed ? shuffle(idx) : idx;
+}
 
 /* ================= EXAM ================= */
 function renderExam(){
+  if(S.mode==="real" && S.pages) return renderReal();
   app.innerHTML = `
   <div class="bar"><div class="wrap">
-    <div class="title">Odoo 18 Certification · Đề ${S.set} · ${fmtOf(S.set).name}</div>
+    <div class="title">Odoo 18 Certification · ${setName(S.set)} · ${fmtOf(S.set).name}</div>
     <div class="timer" id="timer" aria-live="off">${fmt(durOf(S.set))}</div>
     <button class="btn primary" id="submit">Nộp bài</button>
   </div><div class="progress"><i id="prog"></i></div></div>
@@ -391,7 +444,7 @@ function renderExam(){
       </div>
       <div class="grid" id="grid"></div>
       <div class="legend"><span><i style="background:var(--accent);border-color:var(--accent)"></i>Đã trả lời</span><span><i></i>Chưa trả lời</span><span><i style="background:var(--warn);border-color:var(--warn);border-radius:50%"></i>Xem lại</span></div>
-      <div class="kbd">Phím tắt: A–E chọn · ← → chuyển câu · F đánh dấu · Del xóa</div>
+      <div class="kbd">Phím tắt: A–E chọn (chữ cuối là I don’t know) · ← → chuyển câu · F đánh dấu · Del xóa</div>
     </aside>
   </div>`;
   document.getElementById("submit").onclick = confirmSubmit;
@@ -400,6 +453,59 @@ function renderExam(){
   grid.onclick = e => { const b = e.target.closest("button"); if(b){ S.cur=+b.dataset.i; save(); drawQ(); } };
   drawQ();
   clearInterval(tick); tick = setInterval(updTimer, 500); updTimer();
+}
+/* --- Giao diện giống đề thật: mỗi trang một phân hệ, như khảo sát Odoo --- */
+function renderReal(){
+  app.innerHTML = `
+  <div class="bar"><div class="wrap">
+    <div class="title">${setName(S.set)} · ${fmtOf(S.set).name}</div>
+    <span class="kbd" id="answered"></span>
+    <div class="timer" id="timer" aria-live="off">${fmt(durOf(S.set))}</div>
+    <button class="btn" id="submit">Nộp bài</button>
+  </div><div class="progress"><i id="prog"></i></div></div>
+  <div class="wrap sv" id="svpage"></div>`;
+  document.getElementById("submit").onclick = confirmSubmit;
+  drawPage();
+  clearInterval(tick); tick = setInterval(updTimer, 500); updTimer();
+}
+function drawPage(){
+  const pg = S.pages[S.page], last = S.page === S.pages.length-1;
+  let qn = S.pages.slice(0, S.page).reduce((n,p)=>n+p.ids.length, 0);
+  document.getElementById("svpage").innerHTML = `
+    <h1 class="sv-title">Odoo Functional Certification - ${esc(setName(S.set))}</h1>
+    <nav class="sv-crumbs" aria-label="Phân hệ">${S.pages.map((p,i)=>`<button data-pg="${i}" class="${i===S.page?"on":""}">${i+1}. ${esc(p.title)}</button>`).join('<span aria-hidden="true">/</span>')}</nav>
+    <section class="sv-card">
+      <h2 class="sv-sec">${esc(pg.title)}</h2>
+      <div class="sv-body">${pg.ids.map(id=>{ const q = QBANK[id], a = S.ans[id], p = S.perm[id]; qn++;
+        return `<fieldset class="sv-q">
+          <legend><span class="sv-n">${qn}.</span> ${esc(q.question)}</legend>
+          ${q.image?`<figure class="shot"><div class="shot-in">${q.image}</div></figure>`:""}
+          <div class="sv-opts">${p.map(o=>`<label class="sv-opt ${a===o?"sel":""}"><input type="radio" name="r${id}" value="${o}" ${a===o?"checked":""}><span>${esc(q.options[o])}</span></label>`).join("")}
+          <label class="sv-opt ${a===IDK?"sel":""}"><input type="radio" name="r${id}" value="${IDK}" ${a===IDK?"checked":""}><span>${IDK_TEXT}</span></label></div>
+        </fieldset>`; }).join("")}</div>
+      <div class="sv-foot">
+        <button class="btn primary" id="pgnext">${last?"Gửi":"Tiếp tục"}</button>
+        <span class="kbd">hoặc nhấn CTRL+Enter</span>
+        ${S.page>0?`<button class="btn" id="pgprev" style="margin-left:auto">← Trang trước</button>`:""}
+      </div>
+    </section>`;
+  document.querySelectorAll(".sv-q input").forEach(inp=>inp.onchange=()=>{
+    S.ans[+inp.name.slice(1)] = +inp.value; save();
+    inp.closest(".sv-q").querySelectorAll(".sv-opt").forEach(l=>l.classList.toggle("sel", l.contains(inp)));
+    drawProgress();
+  });
+  document.querySelectorAll(".sv-crumbs button").forEach(b=>b.onclick=()=>gotoPage(+b.dataset.pg));
+  const pv = document.getElementById("pgprev"); if(pv) pv.onclick=()=>gotoPage(S.page-1);
+  document.getElementById("pgnext").onclick = nextPage;
+  drawProgress();
+}
+function gotoPage(i){ S.page = i; save(); drawPage(); window.scrollTo({top:0}); }
+function nextPage(){ if(S.page < S.pages.length-1) gotoPage(S.page+1); else confirmSubmit(); }
+function drawProgress(){
+  const nA = S.order.filter(id=>isAns(S.ans[id])).length;
+  const el = document.getElementById("answered"); if(el) el.textContent = `${nA}/${S.order.length} câu`;
+  document.getElementById("prog").style.width = (nA/S.order.length*100)+"%";
+  document.querySelectorAll(".sv-crumbs button").forEach((b,i)=>b.classList.toggle("done", S.pages[i].ids.every(id=>isAns(S.ans[id]))));
 }
 function updTimer(){
   const left = (S.end - Date.now())/1000;
@@ -413,13 +519,15 @@ function drawQ(){
     <div class="qhead"><span class="label">Câu ${S.cur+1} / ${S.order.length}</span>
       <button class="btn flagbtn ${S.flags[id]?"on":""}" id="flag">${S.flags[id]?"Đã đánh dấu":"Đánh dấu xem lại"}</button></div>
     <p class="qtext">${esc(q.question)}</p>
-    ${q.image?`<figure class="shot"><div class="shot-in">${q.image}</div><figcaption>Hình minh họa giao diện Odoo 18 (mô phỏng)</figcaption></figure>`:""}
+    ${figHtml(q)}
     <div class="choices" role="radiogroup">${p.map((o,k)=>`
       <label class="choice ${a===o?"sel":""}"><input type="radio" name="c" id="c${k}" value="${o}" ${a===o?"checked":""}>
-      <span class="key">${KEYS[k]}</span><span>${esc(q.options[o])}</span></label>`).join("")}</div>
+      <span class="key">${KEYS[k]}</span><span>${esc(q.options[o])}</span></label>`).join("")}
+      <label class="choice ${a===IDK?"sel":""}"><input type="radio" name="c" id="c${p.length}" value="${IDK}" ${a===IDK?"checked":""}>
+      <span class="key">${KEYS[p.length]}</span><span>${IDK_TEXT}</span></label></div>
     <div class="qnav">
       <div class="grp"><button class="btn" id="prev" ${S.cur===0?"disabled":""}>← Câu trước</button>
-        <button class="btn" id="clear" ${a===undefined?"disabled":""}>Xóa lựa chọn</button></div>
+        <button class="btn" id="clear" ${!isAns(a)?"disabled":""}>Xóa lựa chọn</button></div>
       <div class="grp">${S.cur<S.order.length-1?`<button class="btn primary" id="next">Câu sau →</button>`:`<button class="btn primary" id="end">Nộp bài</button>`}</div>
     </div>`;
   document.querySelectorAll(".choice input").forEach(r=>r.onchange=()=>{ S.ans[id]=+r.value; save(); drawQ(); });
@@ -432,7 +540,7 @@ function drawQ(){
 }
 function go(d){ const n = S.cur+d; if(n>=0 && n<S.order.length){ S.cur=n; save(); drawQ(); window.scrollTo({top:0}); } }
 function drawRail(){
-  const nA = Object.keys(S.ans).length, nF = Object.keys(S.flags).length;
+  const nA = S.order.filter(id=>isAns(S.ans[id])).length, nF = Object.keys(S.flags).length;
   document.getElementById("cA").textContent = nA;
   document.getElementById("cU").textContent = S.order.length-nA;
   document.getElementById("cF").textContent = nF;
@@ -443,11 +551,12 @@ function drawRail(){
   });
 }
 function confirmSubmit(){
-  const nA = Object.keys(S.ans).length, nU = S.order.length-nA, nF = Object.keys(S.flags).length;
+  const nA = S.order.filter(id=>isAns(S.ans[id])).length, nU = S.order.length-nA, nF = Object.keys(S.flags).length;
+  const nI = S.order.filter(id=>S.ans[id]===IDK).length;
   const m = document.createElement("div"); m.className="modal";
   m.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="mt">
     <h3 id="mt">Nộp bài?</h3>
-    <p style="margin:0">Bạn đã trả lời <b>${nA}/${S.order.length}</b> câu${nU?`, còn <b>${nU}</b> câu bỏ trống (0 điểm)`:""}${nF?`, <b>${nF}</b> câu đang đánh dấu xem lại`:""}. Còn ${fmt((S.end-Date.now())/1000)}.</p>
+    <p style="margin:0">Bạn đã chọn đáp án cho <b>${nA}/${S.order.length}</b> câu${nI?` (trong đó <b>${nI}</b> câu chọn "I don’t know")`:""}${nU?`, còn <b>${nU}</b> câu bỏ trống (0 điểm)`:""}${nF?`, <b>${nF}</b> câu đang đánh dấu xem lại`:""}. Còn ${fmt((S.end-Date.now())/1000)}.</p>
     <p style="margin:0;color:var(--muted);font-size:13px">Sau khi nộp không thể sửa đáp án.</p>
     <div class="row"><button class="btn" id="mno">Tiếp tục làm bài</button><button class="btn primary" id="myes">Nộp bài</button></div></div>`;
   document.body.appendChild(m);
@@ -457,10 +566,11 @@ function confirmSubmit(){
   document.getElementById("myes").onclick=()=>{ m.remove(); clearInterval(tick); finish(S, false); };
 }
 document.addEventListener("keydown", e=>{
+  if(S && document.getElementById("svpage") && !document.querySelector(".modal") && (e.ctrlKey||e.metaKey) && e.key==="Enter"){ e.preventDefault(); nextPage(); return; }
   if(!S || !document.getElementById("qcard") || document.querySelector(".modal")) return;
   if(e.target.matches("input[type=text],select,textarea")) return;
   const id = S.order[S.cur], k = e.key.toUpperCase();
-  if(KEYS.includes(k) && k.length===1){ const o = S.perm[id][KEYS.indexOf(k)]; if(o!==undefined){ S.ans[id] = o; save(); drawQ(); } }
+  if(KEYS.includes(k) && k.length===1){ const i = KEYS.indexOf(k), p = S.perm[id]; const o = i < p.length ? p[i] : (i===p.length ? IDK : undefined); if(o!==undefined){ S.ans[id] = o; save(); drawQ(); } }
   else if(e.key==="ArrowRight") go(1);
   else if(e.key==="ArrowLeft") go(-1);
   else if(k==="F"){ S.flags[id]=!S.flags[id]; if(!S.flags[id]) delete S.flags[id]; save(); drawQ(); }
@@ -471,7 +581,7 @@ document.addEventListener("keydown", e=>{
 function grade(st){
   const rows = st.order.map((id,i)=>{
     const q = QBANK[id], a = st.ans[id];
-    const r = a===undefined ? "u" : (a===q.answer ? "c" : "w");
+    const r = (a===undefined || a===IDK) ? "u" : (a===q.answer ? "c" : "w");
     return {i, id, q, a, r, flag:!!st.flags[id]};
   });
   const c = rows.filter(x=>x.r==="c").length, w = rows.filter(x=>x.r==="w").length, u = rows.length-c-w;
@@ -598,7 +708,7 @@ function renderResults({st, g, used, timeout, at, fromHist}){
           <div class="stat"><span class="label">Điểm</span><b>${num(g.pts)} / ${total}</b></div>
           <div class="stat c"><span class="label">Đúng</span><b>${g.c}</b></div>
           <div class="stat w"><span class="label">Sai</span><b>${g.w}</b></div>
-          <div class="stat u"><span class="label">Bỏ trống</span><b>${g.u}</b></div>
+          <div class="stat u"><span class="label">I don't know / bỏ trống</span><b>${g.u}</b></div>
           <div class="stat"><span class="label">Thời gian</span><b>${fmt(used)}</b></div>
         </div>
         <div class="stack" title="Đúng / Sai / Bỏ trống"><i class="c" style="width:${g.c/total*100}%"></i><i class="w" style="width:${g.w/total*100}%"></i></div>
@@ -619,7 +729,7 @@ function renderResults({st, g, used, timeout, at, fromHist}){
       <div class="filters" id="filters">
         <button data-f="all" class="on">Tất cả (${total})</button>
         <button data-f="w">Sai (${g.w})</button>
-        <button data-f="u">Bỏ trống (${g.u})</button>
+        <button data-f="u">I don't know / bỏ trống (${g.u})</button>
         <button data-f="c">Đúng (${g.c})</button>
         <button data-f="flag">Đã đánh dấu (${g.rows.filter(r=>r.flag).length})</button>
         <label for="subf" class="label" style="margin-left:6px">Phân hệ</label>
@@ -633,14 +743,16 @@ function renderResults({st, g, used, timeout, at, fromHist}){
     const sub = document.getElementById("subf").value;
     const list = g.rows.filter(r => (f==="all" || (f==="flag"?r.flag:r.r===f)) && (!sub || r.q.subject===sub));
     const lbl = {c:"Đúng", w:"Sai", u:"Bỏ trống"};
+    const lblOf = r => r.r==="u" && r.a===IDK ? "I don't know" : lbl[r.r];
     document.getElementById("review").innerHTML = list.length ? list.map(r=>{
       const p = st.perm[r.id] || permFor(r.q, false);
       return `<article class="rv ${r.r}">
-        <div class="top"><span class="pill ${r.r}">${lbl[r.r]}</span><span class="mono">Câu ${r.i+1}</span><span>${esc(r.q.subject)}</span>${r.flag?`<span>· đã đánh dấu</span>`:""}<span style="margin-left:auto" class="mono">${r.r==="c"?"+1":r.r==="w"?"−0,5":"0"}</span></div>
+        <div class="top"><span class="pill ${r.r}">${lblOf(r)}</span><span class="mono">Câu ${r.i+1}</span><span>${esc(r.q.subject)}</span>${r.flag?`<span>· đã đánh dấu</span>`:""}<span style="margin-left:auto" class="mono">${r.r==="c"?"+1":r.r==="w"?"−0,5":"0"}</span></div>
         <p class="q">${esc(r.q.question)}</p>
-        ${r.q.image?`<figure class="shot"><div class="shot-in">${r.q.image}</div><figcaption>Hình minh họa giao diện Odoo 18 (mô phỏng)</figcaption></figure>`:""}
+        ${figHtml(r.q)}
         <ol>${p.map((o,k)=>{ const right=o===r.q.answer, picked=o===r.a && !right;
-          return `<li class="${right?"right":""} ${picked?"picked":""}"><span class="mono">${KEYS[k]}</span><span>${esc(r.q.options[o])}</span><small>${right?"Đáp án đúng":picked?"Bạn chọn":""}</small></li>`; }).join("")}</ol>
+          return `<li class="${right?"right":""} ${picked?"picked":""}"><span class="mono">${KEYS[k]}</span><span>${esc(r.q.options[o])}</span><small>${right?"Đáp án đúng":picked?"Bạn chọn":""}</small></li>`; }).join("")}
+          <li class="${r.a===IDK?"idk":""}"><span class="mono">${KEYS[p.length]}</span><span>${IDK_TEXT}</span><small>${r.a===IDK?"Bạn chọn":""}</small></li></ol>
         <div class="explain"><b>Giải thích</b>${esc(r.q.explanation)}${r.q.ref?` <a href="${esc(r.q.ref)}" target="_blank" rel="noopener">Tài liệu Odoo 18 ↗</a>`:""}</div>
       </article>`; }).join("") : `<div class="empty">Không có câu nào khớp bộ lọc.</div>`;
   };

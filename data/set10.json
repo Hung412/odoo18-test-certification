@@ -5,8 +5,7 @@
   "options": [
    "04/01/2025",
    "04/02/2025",
-   "05/01/2025",
-   "05/05/2025"
+   "05/01/2025"
   ],
   "answer": 2,
   "explanation": "Kiểu 'Days end of month on the' cộng 5 ngày (28/03 → 02/04) rồi lấy ngày 1 của tháng kế tiếp, nên hạn là 01/05/2025. 01/04/2025 chỉ đúng khi ngày sau khi cộng vẫn còn trong tháng 3.",
@@ -17,12 +16,11 @@
   "subject": "Accounting",
   "question": "How is a 2.5% withholding tax configured in Odoo?",
   "options": [
-   "Early payment discount",
    "Price-included 2.5% tax",
    "Fiscal position mapping",
    "Tax with Amount -2.5%"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Thuế khấu trừ (retention) là một thuế có Amount âm (-2.5%) với Tax Group riêng, nên số tiền bị trừ khỏi tổng phải trả. Thuế 'Included in Price' chỉ đổi cách tính giá đã gồm thuế.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/taxes/retention.html"
  },
@@ -54,12 +52,11 @@
   "subject": "Accounting",
   "question": "A €100 invoice has 21% VAT and a 2% early discount, tax reduction 'Always (upon invoice)'. Paid late, what is due?",
   "options": [
-   "€118.58",
    "€121.00",
    "€119.00",
    "€120.58"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Với 'Always (upon invoice)', thuế luôn tính trên số đã chiết khấu (21% × 98 = 20.58), nên trả trễ vẫn là 100 + 20.58 = €120.58. €121.00 là kết quả với 'On early payment' hoặc 'Never'.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/customer_invoices/cash_discounts.html"
  },
@@ -92,11 +89,10 @@
   "question": "Which 'Visible at' value shares a product PDF only after order confirmation?",
   "options": [
    "Inside quote pdf",
-   "Hidden",
    "On confirmed order",
    "On quote"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "'On confirmed order' gửi tài liệu khi đơn được xác nhận và hiện trên portal sau đó. 'On quote' cho xem ngay từ báo giá, còn 'Inside quote pdf' chèn vào file PDF báo giá.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/sales/sales_quotations/pdf_quote_builder/add_pdf_products.html"
  },
@@ -154,10 +150,9 @@
   "options": [
    "Effective Days To Arrival",
    "Days to Receive",
-   "# of Lines",
    "Days to Confirm"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'Days to Confirm' đo thời gian từ Order Deadline đến khi PO được xác nhận. 'Days to Receive' và 'Effective Days To Arrival' đo thời gian đến khi nhận hàng.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/advanced/analyze.html"
  },
@@ -215,8 +210,7 @@
   "options": [
    "13",
    "15",
-   "12",
-   "9"
+   "12"
   ],
   "answer": 2,
   "explanation": "Cần 20 − 7 = 13; vì rule có Max, Odoo làm tròn xuống bội số của 3 nên đề xuất 12. Làm tròn lên 15 sẽ vượt Max.",
@@ -262,12 +256,11 @@
   "subject": "Inventory",
   "question": "In the image, from when is a starred delivery scheduled on 20 May reserved?",
   "options": [
-   "18 May",
    "20 May",
    "15 May",
    "17 May"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Phiếu được đánh sao dùng 'days before when starred' (3 ngày) nên được giữ hàng từ 17/5. 18/5 là mốc của phiếu thường (2 ngày).",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods/before_scheduled_date.html",
   "image": "<div class=\"ox\"><div class=\"ox-nav\"><span class=\"ox-app\">Inventory</span><span>Overview</span><span>Operations</span><span>Products</span><span>Reporting</span><span>Configuration</span></div><div class=\"ox-cp\"><div><span class=\"ox-btn ox-primary\">New</span><span class=\"ox-bc\"><a>Operation Types</a> / <b>Delivery Orders</b></span></div><div><span class=\"ox-pager\">2 / 9</span></div></div><div class=\"ox-body\"><div class=\"ox-sheet\"><div class=\"ox-title\"><small>Operation Type</small>Delivery Orders</div><div class=\"ox-tabs\"><span class=\"on\">General</span><span>Hardware</span></div><div class=\"ox-fields\"><div><div class=\"ox-f\"><span class=\"l\">Type of Operation</span><span class=\"v req\">Delivery</span></div><div class=\"ox-f\"><span class=\"l\">Sequence Prefix</span><span class=\"v req\">OUT/</span></div><div class=\"ox-f\"><span class=\"l\">Warehouse</span><span class=\"v\">San Francisco</span></div><div class=\"ox-f\"><span class=\"l\">Reservation Method</span><span class=\"v\">&#9675; At Confirmation<br>&#9675; Manually<br>&#9673; Before scheduled date</span></div><div class=\"ox-f\"><span class=\"l\"></span><span class=\"v\"><u>&nbsp;2&nbsp;</u> days before/ <u>&nbsp;3&nbsp;</u> days before when starred</span></div></div><div><div class=\"ox-f\"><span class=\"l\">Returns Type</span><span class=\"v\">San Francisco: Receipts</span></div><div class=\"ox-f\"><span class=\"l\">Create Backorder</span><span class=\"v req\">Ask</span></div></div></div><div style=\"font-weight:700;margin:8px 0 4px;border-bottom:1px solid #d8dadd\">Locations</div><div class=\"ox-fields\"><div><div class=\"ox-f\"><span class=\"l\">Default Source Location</span><span class=\"v req\">WH/Stock</span></div></div><div><div class=\"ox-f\"><span class=\"l\">Default Destination Location</span><span class=\"v req\">Partners/Customers</span></div></div></div></div></div></div>"
@@ -278,7 +271,6 @@
   "options": [
    "75 older, 25 newer",
    "50 to each order",
-   "25 older, 75 newer",
    "100 to the older order"
   ],
   "answer": 0,
@@ -304,8 +296,7 @@
   "options": [
    "7",
    "15",
-   "10",
-   "50"
+   "10"
   ],
   "answer": 2,
   "explanation": "Lượng cần = 15 − 40 + 32 = 7; vì nhỏ hơn Minimum to Replenish nên MPS đề xuất 10. 7 chỉ đúng nếu không đặt mức tối thiểu.",
@@ -315,12 +306,11 @@
   "subject": "Manufacturing",
   "question": "Work center employee cost is $50/h; the worker's Hourly Cost is $60. MO Overview before closing?",
   "options": [
-   "MO $60, Real $50",
    "MO $55, Real $55",
    "MO $50, Real $50",
    "MO $50, Real $60"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "MO Cost dùng chi phí nhân công của work center ($50), Real Cost dùng Hourly Cost của nhân viên đã làm ($60). Chỉ khi đóng MO, MO Cost mới được thay bằng Real Cost.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/basic_setup/mo_costs.html"
  },
@@ -364,12 +354,11 @@
   "subject": "Point of Sale",
   "question": "In a shop without restaurant, how are self-orders served and paid?",
   "options": [
-   "Table, after the meal",
    "Pickup zone, each order",
    "Table, each order",
    "Pickup zone, after the meal"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "PoS không phải nhà hàng chỉ phục vụ tại Pickup zone và khách trả sau mỗi order (Each Order). Phục vụ tại bàn và trả sau bữa (Meal) chỉ có ở nhà hàng.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale/self_order.html"
  },
@@ -379,10 +368,9 @@
   "options": [
    "5",
    "7",
-   "10",
    "15"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Mỗi công ty tốn 1 credit và mỗi contact thêm 1 credit: 5 + 5 × 2 = 15. 7 sai vì 2 contact được tính cho từng công ty.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/crm/acquire_leads/lead_mining.html",
   "image": "<div class=\"ox\"><div class=\"ox-body\"><div class=\"ox-dialog\" style=\"max-width:640px\"><div class=\"h\">Need help reaching your target?<span class=\"ox-mu\">×</span></div><div class=\"b\"><div style=\"font-size:17px;font-weight:600\">How many leads would you like?</div><div style=\"display:flex;gap:10px;align-items:center;padding:4px 0\"><span class=\"ox-f\" style=\"display:inline-block\"><span class=\"v\" style=\"display:inline-block;min-width:34px;text-align:center\">5</span></span><span class=\"ox-f\" style=\"display:inline-block\"><span class=\"v\" style=\"display:inline-block;min-width:210px\">Companies and their Contacts ▾</span></span><span class=\"ox-mark\">1</span></div><div class=\"ox-fields\"><div><div class=\"ox-f\"><span class=\"l\">Countries</span><span class=\"v req\"><span class=\"ox-tag\">Belgium</span></span></div><div class=\"ox-f\"><span class=\"l\">Industries</span><span class=\"v req\"><span class=\"ox-tag\">Consumer Discretionary</span></span></div><div class=\"ox-f\"><span class=\"l\">Filter on Size</span><span class=\"v ro\"><span class=\"ox-cb\"></span></span></div></div><div><div class=\"ox-f\"><span class=\"l\">Sales Team</span><span class=\"v\">Sales</span></div><div class=\"ox-f\"><span class=\"l\">Salesperson</span><span class=\"v\"><span class=\"ox-av\">MA</span> Mitchell Admin</span></div><div class=\"ox-f\"><span class=\"l\">Default Tags</span><span class=\"v\"></span></div></div></div><div style=\"padding:6px 0\"><span class=\"ox-f\" style=\"display:inline-block\"><span class=\"v\" style=\"display:inline-block;min-width:24px;text-align:center\">2</span></span> Extra contacts per Company <span class=\"ox-mark\">2</span></div><div class=\"ox-fields\"><div><div class=\"ox-f\"><span class=\"l\">Filter on</span><span class=\"v ro\">◉ Role &nbsp; ○ Seniority</span></div><div class=\"ox-f\"><span class=\"l\">Preferred Role</span><span class=\"v req\">CEO</span></div></div><div></div></div></div><div class=\"f\"><span class=\"ox-btn ox-primary\">Generate Leads</span><span class=\"ox-btn\">Cancel</span></div></div></div></div>"
@@ -393,10 +381,9 @@
   "options": [
    "07/01/2026",
    "07/12/2026",
-   "05/12/2026",
    "07/31/2026"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Kéo opportunity sang cột tháng khác trong Forecast đặt Expected Closing là ngày cuối của tháng đó (31/07/2026), không phải ngày đầu tháng hay giữ ngày cũ.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/crm/performance/forecast_report.html"
  },
@@ -455,10 +442,9 @@
   "options": [
    "Opened",
    "Clicked",
-   "Bounced",
    "Add Another Activity"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Activity con của Server Action chỉ có trigger 'Add Another Activity'. Opened/Clicked/Bounced chỉ có khi activity cha là Email (hoặc SMS với Clicked/Bounced).",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/marketing_automation/workflow_activities.html"
  },
@@ -539,8 +525,7 @@
   "options": [
    "Every 12 hours",
    "Every hour",
-   "On each publication",
-   "Only manually"
+   "On each publication"
   ],
   "answer": 0,
   "explanation": "/sitemap.xml được cache và chỉ tạo lại sau 12 giờ, nên trang vừa publish chưa xuất hiện ngay. Không cần tạo lại thủ công.",
@@ -600,10 +585,9 @@
   "options": [
    "Sub-tasks assigned to me",
    "Checklist items ticked",
-   "Blocking tasks done",
    "Closed sub-tasks out of 3"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Bộ đếm x/y là số sub-task đã đóng (Done hoặc Cancelled) trên tổng số sub-task. Nó không liên quan đến người được giao, checklist hay task dependencies.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/services/project/tasks/sub-tasks.html",
   "image": "<div class=\"ox\"><div class=\"ox-nav\"><span class=\"ox-app\">Project</span><span>Projects</span><span>My Tasks</span><span>Reporting</span><span>Configuration</span></div><div class=\"ox-cp\"><div><span class=\"ox-btn ox-primary\">New</span><span class=\"ox-bc\"><a>Projects</a> / <b>Office Design</b></span></div><div><span class=\"ox-search\">Search...</span><span class=\"ox-views\"><span class=\"on\">▦</span><span>☰</span><span>▤</span></span></div></div><div class=\"ox-kanban\"><div class=\"ox-col\"><div class=\"ox-colh\">New <small>0</small></div></div><div class=\"ox-col\"><div class=\"ox-colh\">In Progress <small>3</small></div><div class=\"ox-prog\"><i class=\"x\" style=\"width:67%\"></i><i class=\"g\" style=\"width:33%\"></i></div><div class=\"ox-card\"><div class=\"t\">Customer review</div><div class=\"s\">Deco Addict</div><div class=\"foot\"><span><span class=\"ox-stars\">★</span><span class=\"ox-act planned\"></span></span><span><span class=\"ox-dot\"></span></span></div></div><div class=\"ox-card\"><div class=\"t\">Customer Meeting</div><div class=\"s\">Deco Addict</div><div class=\"foot\"><span><span class=\"ox-stars\">★</span><span class=\"ox-act none\"></span><span class=\"ox-mu\">☑ 1/3</span><span class=\"ox-mark\">1</span></span><span><span class=\"ox-dot\"></span></span></div></div><div class=\"ox-card\"><div class=\"t\">Energy Certificate</div><div class=\"s\">Deco Addict</div><div class=\"foot\"><span><span class=\"ox-stars\"><b>★</b></span><span class=\"ox-act today\"></span></span><span><span class=\"ox-av\">MA</span><span class=\"ox-dot ok\"></span></span></div></div></div><div class=\"ox-col\"><div class=\"ox-colh\">Done <small>1</small></div><div class=\"ox-prog\"><i class=\"g\" style=\"width:100%\"></i></div><div class=\"ox-card\" style=\"opacity:.5\"><div class=\"t\">Office planning</div><div class=\"s\">Deco Addict</div><div class=\"foot\"><span><span class=\"ox-stars\">★</span></span><span><span class=\"ox-ok\">✔</span></span></div></div></div></div></div>"
@@ -612,12 +596,11 @@
   "subject": "Project",
   "question": "Which is NOT copied to the next occurrence of a recurring task?",
   "options": [
-   "Title",
    "Assignees",
    "Timesheets",
    "Tags"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Occurrence mới giữ tiêu đề, assignees, tags và dời Deadline theo chu kỳ, nằm ở stage đầu tiên. Timesheets, chatter và activities không được sao chép.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/services/project/tasks/recurring_tasks.html"
  },

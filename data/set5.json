@@ -5,7 +5,6 @@
   "options": [
    "Group of Taxes",
    "Percentage",
-   "Fixed",
    "Percentage Tax Included"
   ],
   "answer": 0,
@@ -18,10 +17,9 @@
   "options": [
    "Modify tax amount",
    "Round globally",
-   "Round per line",
    "Add a rounding line"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Strategy 'Add a rounding line' thêm một dòng làm tròn riêng, hạch toán vào tài khoản Profit/Loss đã cấu hình. 'Modify tax amount' cộng chênh lệch vào dòng thuế; Round globally/per line là cách làm tròn thuế, không phải cash rounding.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/customer_invoices/cash_rounding.html"
  },
@@ -30,11 +28,10 @@
   "question": "What turns vendor bills received by email into draft bills automatically?",
   "options": [
    "Receipt Reminder",
-   "Email alias on the Bank journal",
    "Vendor Bills journal email alias",
    "A vendor mail template"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Sổ Vendor Bills (Purchase) có email alias; mỗi email gửi tới alias tạo một hóa đơn nháp kèm tệp đính kèm. Receipt Reminder chỉ nhắc nhà cung cấp về ngày giao hàng.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/vendor_bills.html"
  },
@@ -44,8 +41,7 @@
   "options": [
    "Keep open",
    "Mark as fully paid",
-   "Edit the invoice amount",
-   "Create a 5 € credit note"
+   "Edit the invoice amount"
   ],
   "answer": 1,
   "explanation": "'Mark as fully paid' kèm tài khoản write-off tất toán hóa đơn và ghi 5 € chênh lệch vào tài khoản đó. 'Keep open' để hóa đơn ở trạng thái thanh toán một phần.",
@@ -56,7 +52,6 @@
   "question": "Which journal Communication Standard generates 'RF' structured payment references?",
   "options": [
    "European",
-   "Odoo",
    "Open",
    "Based on Customer"
   ],
@@ -69,11 +64,10 @@
   "question": "Which quotation button lets salespeople browse products as cards and set quantities?",
   "options": [
    "Add a section",
-   "Add a note",
    "Product Configurator",
    "Catalog"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Nút 'Catalog' trên tab Order Lines mở danh mục sản phẩm dạng thẻ để thêm sản phẩm và chỉnh số lượng trực tiếp. Product Configurator chỉ mở khi sản phẩm có biến thể/sản phẩm tùy chọn.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/sales/sales_quotations/create_quotations.html"
  },
@@ -94,8 +88,7 @@
   "options": [
    "Product Packagings",
    "Variant Grid Entry",
-   "Optional Products",
-   "Margins"
+   "Optional Products"
   ],
   "answer": 1,
   "explanation": "Setting 'Variant Grid Entry' (field Sales Grid Entry) hiển thị lưới thuộc tính để nhập số lượng nhiều biến thể cùng lúc. Optional Products chỉ gợi ý sản phẩm bổ sung.",
@@ -130,8 +123,7 @@
   "options": [
    "Purchase Order",
    "To Approve",
-   "RFQ Sent",
-   "Cancelled"
+   "RFQ Sent"
   ],
   "answer": 2,
   "explanation": "Sau khi gửi email, RFQ chuyển sang 'RFQ Sent'; chỉ khi bấm Confirm Order mới thành 'Purchase Order'. 'To Approve' chỉ có khi bật Purchase Order Approval và vượt ngưỡng.",
@@ -141,12 +133,11 @@
   "subject": "Purchase",
   "question": "Which service product option creates an RFQ each time the service is sold?",
   "options": [
-   "Dropship route",
    "Subcontract Service",
    "Buy + MTO routes",
    "Based on Timesheets"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "'Subcontract Service' (sản phẩm Service, cần vendor) tự tạo RFQ khi đơn bán được xác nhận. Route Buy/MTO và Dropship dùng cho hàng hóa, không áp dụng cho dịch vụ.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase.html"
  },
@@ -191,11 +182,10 @@
   "question": "How can clicking a dashboard chart open the related Odoo view?",
   "options": [
    "Insert a hyperlink in a cell",
-   "Convert the chart into a pivot",
    "Add a Relation global filter",
    "Link it to an Odoo menu"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Biểu đồ trong spreadsheet có thể liên kết với một Odoo menu; bấm vào biểu đồ sẽ mở menu/view đó. Hyperlink trong ô chỉ hoạt động khi bấm vào ô.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/productivity/spreadsheet/insert.html"
  },
@@ -275,10 +265,9 @@
   "options": [
    "Split",
    "Unbuild two of them",
-   "Cancel and re-create",
    "Actions ‣ Merge"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Action 'Merge' gộp các MO cùng sản phẩm, cùng BoM, cùng trạng thái thành một MO với tổng số lượng. 'Split' làm ngược lại: chia một MO thành nhiều MO.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/workflows/split_merge.html"
  },
@@ -300,10 +289,9 @@
   "options": [
    "Attachment on the product chatter",
    "Description for Pickings",
-   "Work center description",
    "Worksheet on the BoM operation"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Mỗi operation trên BoM có trường Worksheet (PDF, Google Slide, Text) hiển thị cho operator trong Shop Floor. File đính kèm trên sản phẩm không hiển thị trên work order.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/basic_setup/configure_manufacturing_product.html"
  },
@@ -312,11 +300,10 @@
   "question": "Confirming a table's MO must always create an MO for its 'Table Top' component. Which routes go on Table Top?",
   "options": [
    "Buy + Replenish on Order (MTO)",
-   "Manufacture only",
    "Resupply Subcontractor on Order",
    "Manufacture + Replenish on Order (MTO)"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Route Manufacture + Replenish on Order (MTO) trên bán thành phẩm tạo MO con mỗi khi MO cha được xác nhận, bất kể tồn kho. Buy + MTO sẽ sinh RFQ thay vì MO.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/advanced_configuration/sub_assemblies.html"
  },
@@ -338,8 +325,7 @@
   "options": [
    "Global Discounts",
    "Line Discounts",
-   "Flexible Pricelists",
-   "Price Control"
+   "Flexible Pricelists"
   ],
   "answer": 0,
   "explanation": "'Global Discounts' (pos_discount) thêm nút Discount áp dụng % trên toàn đơn qua một discount product. 'Line Discounts' chỉ giảm giá trên từng dòng.",
@@ -362,11 +348,10 @@
   "question": "Which program type lets PoS customers earn points to redeem later?",
   "options": [
    "Promotions",
-   "Discount Code",
    "Coupons",
    "Loyalty Cards"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'Loyalty Cards' tích điểm theo số tiền/sản phẩm mua và đổi điểm lấy phần thưởng ở lần sau. 'Promotions' giảm giá tức thời trên đơn hiện tại, không tích điểm.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale/pricing/loyalty.html"
  },
@@ -374,12 +359,11 @@
   "subject": "CRM",
   "question": "How many priority stars can an opportunity show in the pipeline?",
   "options": [
-   "2",
    "3",
    "4",
    "5"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "Priority của crm.lead có 4 mức: Low (0 sao), Medium, High, Very High, tức tối đa 3 sao. Không có thang 5 sao trong CRM."
  },
  {
@@ -421,8 +405,7 @@
   "options": [
    "Mailing Campaigns",
    "Blacklist Option when Unsubscribing",
-   "24H Stat Mailing Reports",
-   "Dedicated Server"
+   "24H Stat Mailing Reports"
   ],
   "answer": 2,
   "explanation": "'24H Stat Mailing Reports' trong Email Marketing settings gửi báo cáo thống kê mailing một ngày sau khi gửi. Blacklist Option when Unsubscribing chỉ thêm tùy chọn blacklist khi hủy đăng ký."
@@ -444,8 +427,7 @@
   "options": [
    "Email",
    "Phone Call",
-   "Server Action",
-   "SMS"
+   "Server Action"
   ],
   "answer": 1,
   "explanation": "Marketing Automation có 3 Activity Type: Email, Server Action và SMS. Không có loại Phone Call."
@@ -478,10 +460,9 @@
   "options": [
    "Validate entry",
    "Conditional display",
-   "Multiple choices per row",
    "Show Comments Field + Comment is an answer"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'Show Comments Field' thêm ô bình luận, và 'Comment is an answer' cho phép tính bình luận là câu trả lời. 'Validate entry' chỉ kiểm tra định dạng/giới hạn giá trị."
  },
  {
@@ -499,11 +480,10 @@
   "question": "Which page property publishes a website page automatically at a set time?",
   "options": [
    "Indexed",
-   "Visibility",
    "302 redirect from homepage",
    "Publishing Date"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Trang website có trường 'Publishing Date'; trang chỉ hiện công khai từ thời điểm đó. Indexed chỉ ảnh hưởng đến công cụ tìm kiếm."
  },
  {
@@ -522,7 +502,6 @@
   "question": "Which page property makes a landing page the website's homepage?",
   "options": [
    "Is Homepage",
-   "Indexed",
    "Publishing Date",
    "Visibility"
   ],
@@ -535,8 +514,7 @@
   "options": [
    "Dynamic Content block",
    "Carousel",
-   "Text - Image",
-   "Mega Menu"
+   "Text - Image"
   ],
   "answer": 0,
   "explanation": "Các block Dynamic Content (Products, Blog Posts...) tự lấy bản ghi theo filter và template. Carousel hay Text - Image là nội dung tĩnh, phải sửa tay."
@@ -545,12 +523,11 @@
   "subject": "eCommerce",
   "question": "Which setting lets you create promo code programs for the eCommerce cart?",
   "options": [
-   "Wishlists",
    "Product Reference Price",
    "Extra Step During Checkout",
    "Discounts, Loyalty & Gift Card"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Promo code, coupon, loyalty và gift card cần bật 'Discounts, Loyalty & Gift Card', rồi tạo chương trình có điều kiện mã. Product Reference Price chỉ hiển thị giá gạch."
  },
  {
@@ -558,11 +535,10 @@
   "question": "Where do you change the number of product columns on the /shop page?",
   "options": [
    "Website settings",
-   "eCommerce categories",
    "Website editor on /shop",
    "eCommerce section of the product form"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Bố cục trang shop (grid/list, số sản phẩm mỗi trang, số cột) được chỉnh trong website editor khi đang ở /shop. Website settings và category không điều khiển số cột."
  },
  {
@@ -571,8 +547,7 @@
   "options": [
    "Mondial Relay",
    "Pick up in store",
-   "Fixed Price",
-   "FedEx"
+   "Fixed Price"
   ],
   "answer": 1,
   "explanation": "Odoo 18 (website_sale_collect) có delivery method 'Pick up in store' gắn với kho, kèm thanh toán 'Pay on site'. Mondial Relay là điểm nhận của hãng vận chuyển."
@@ -583,7 +558,6 @@
   "options": [
    "Half-yearly",
    "Twice a Month",
-   "Quarterly",
    "Yearly"
   ],
   "answer": 0,
@@ -594,12 +568,11 @@
   "subject": "Project",
   "question": "Which of the following is NOT an Odoo 18 task state?",
   "options": [
-   "Changes Requested",
    "In Progress",
    "Approved",
    "Blocked"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Task state Odoo 18 gồm In Progress, Changes Requested, Approved, Waiting, Done và Cancelled. 'Blocked' là kanban state cũ của các phiên bản trước.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/services/project.html"
  },
@@ -632,10 +605,9 @@
   "options": [
    "0%",
    "20%",
-   "40%",
    "60%"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Tiến độ task cha = (giờ trên task + giờ của sub-task) / Allocated Time = (2 + 4) / 10 = 60%. Giờ của sub-task được cộng vào task cha.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/services/timesheets.html"
  },
@@ -691,11 +663,10 @@
   "question": "Which Attendances setting checks employees out after their schedule plus a tolerance?",
   "options": [
    "Absence Management",
-   "Kiosk Mode",
    "Tolerance In Favor Of Employee",
    "Automatic Check-Out"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'Automatic Check-Out' tự động check-out theo lịch làm việc cộng Tolerance (giờ); không áp dụng cho lịch linh hoạt. Tolerance In Favor Of Employee chỉ dùng khi tính giờ làm thêm.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/hr/attendances.html"
  },
@@ -705,8 +676,7 @@
   "options": [
    "Image",
    "Related Field",
-   "Signature",
-   "File"
+   "Signature"
   ],
   "answer": 2,
   "explanation": "Field type Signature tạo trường binary với widget chữ ký để ký trực tiếp trên form. Image/File chỉ để tải ảnh hoặc tệp lên; Related Field lấy giá trị từ bản ghi liên kết.",
@@ -752,11 +722,10 @@
   "question": "Which approval step field makes the team leader approve before the director?",
   "options": [
    "Exclusive Approval",
-   "Users to Notify",
    "Approver Group",
    "Approval Order"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'Approval Order' (1 là bước đầu, 2 là bước sau...) xác định thứ tự các bước duyệt. Exclusive Approval chỉ ngăn một người duyệt nhiều bước trên cùng bản ghi.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio/approval_rules.html"
  }

@@ -1,6 +1,6 @@
 # Odoo 18 Functional Certification – Đề thi thử
 
-12 đề thi thử chứng chỉ **Odoo 18 Functional Certification**: 3 đề đầy đủ mô phỏng đúng thể lệ kỳ thi thật, và 9 đề rút gọn 45 phút để luyện nhanh (từ Đề 7 có câu hỏi kèm hình ảnh giao diện, như đề thật). Sau khi nộp bài, trang hiện thống kê đúng/sai và lời giải thích cho từng câu.
+**Đề mẫu chính thức của Odoo** (30 câu, có đáp án và giải thích) cùng 12 đề thi thử chứng chỉ **Odoo 18 Functional Certification**: 3 đề đầy đủ mô phỏng đúng thể lệ kỳ thi thật và 9 đề rút gọn 45 phút để luyện nhanh (từ Đề 7 có câu hỏi kèm hình ảnh giao diện, như đề thật). Giao diện làm bài giống đề thật: chia trang theo phân hệ, câu nào cũng có lựa chọn "I don't know.". Sau khi nộp bài, trang hiện thống kê đúng/sai và lời giải thích cho từng câu.
 
 Toàn bộ nằm trong một file HTML tĩnh duy nhất ([`Odoo18_Mock_Certification.html`](Odoo18_Mock_Certification.html)): không cần server, không cần cài đặt gì.
 
@@ -52,9 +52,13 @@ Câu hỏi và đáp án viết bằng **tiếng Anh** như đề thật; giao d
 
 **Câu hỏi có hình (Đề 7–12):** Đề 7–9 có 12 câu, Đề 10–12 có 15 câu kèm hình giao diện Odoo 18, ví dụ kanban CRM, form hóa đơn, statusbar, danh sách, trang Settings, màn hình POS. Câu hỏi thường trỏ vào một vị trí được đánh số trên hình ("marker 1"). Hình được vẽ lại bằng HTML/CSS theo giao diện Odoo 18 với dữ liệu demo (không phải ảnh chụp thật), nên vẫn nằm gọn trong một file HTML. Từ Đề 10, mỗi hình được vẽ theo đúng view XML của Odoo 18 (nút trên header, trạng thái statusbar, nhãn trường, tab, smart button).
 
+**Đề mẫu chính thức:** 30 câu của *Odoo Certification Sample Test* (Odoo 18), giữ nguyên câu chữ, thứ tự phân hệ và 6 ảnh chụp màn hình gốc. Đáp án do repo này xác định và giải thích, đã đối chiếu mã nguồn Odoo 18 (ví dụ câu chọn nhà cung cấp theo reordering rule, câu tạo chi tiêu từ email). Nội dung câu hỏi và ảnh thuộc về Odoo S.A.; nếu public repo, cân nhắc bỏ `data/set0.json`.
+
+**Giao diện làm bài:** mặc định là *Giao diện giống đề thật*: mỗi trang một phân hệ (1. Introduction / 2. CRM / …), mọi câu có lựa chọn cuối "I don't know." (0 điểm), nút **Tiếp tục** / **Gửi** hoặc `Ctrl+Enter`, bấm tên phân hệ để quay lại. Có thể chuyển sang *Luyện từng câu* (một câu mỗi màn hình, bảng số câu, đánh dấu xem lại) ở trang chọn đề.
+
 **Format câu hỏi giống đề thật:** đề thật có 125 câu trong 90 phút, tức khoảng 43 giây/câu, nên câu hỏi phải ngắn. Toàn bộ 12 đề được viết theo [docs/question-style.md](docs/question-style.md), đặc tả rút ra từ trang chứng chỉ Odoo 18, bộ flashcard Odoo 18 của người dự thi và chia sẻ của người đã thi đạt:
 - câu hỏi trung bình **10–12 từ**, đáp án **2–4 từ**, dùng đúng nhãn Odoo 18;
-- nhiều dạng câu như đề thật: hỏi trực tiếp, **Có/Không**, **Đúng/Sai** (2 lựa chọn), **"Which of the following is NOT…"**, câu có hình và một ít tình huống ngắn; mỗi câu có 2–4 lựa chọn;
+- nhiều dạng câu như đề thật: hỏi trực tiếp, **Có/Không**, **Đúng/Sai** (2 lựa chọn), **"Which of the following is NOT…"**, câu có hình và một ít tình huống ngắn; như đề mẫu, câu thường có **3 lựa chọn + "I don't know."**;
 - đáp án đúng không lộ qua độ dài: chỉ là lựa chọn dài nhất ở khoảng 16–23% số câu (tỉ lệ từng đề được in khi chạy `python3 build.py`).
 
 ## Tính năng
@@ -63,7 +67,7 @@ Câu hỏi và đáp án viết bằng **tiếng Anh** như đề thật; giao d
 - Đồng hồ đếm ngược, thanh tiến độ, bảng lưới các câu để nhảy nhanh tới câu bất kỳ.
 - Đánh dấu câu cần xem lại; nút *Xóa lựa chọn* để bỏ trống câu chưa chắc (bỏ trống không bị trừ điểm).
 - Tùy chọn xáo trộn thứ tự câu hỏi và đáp án.
-- Phím tắt: `A`–`D` chọn đáp án (Đúng/Sai: `A`/`B`) · `←` `→` chuyển câu · `F` đánh dấu · `Del` xóa lựa chọn.
+- Chế độ *Luyện từng câu* có phím tắt: `A`–`D` chọn đáp án (chữ cuối là "I don't know.") · `←` `→` chuyển câu · `F` đánh dấu · `Del` xóa lựa chọn.
 - Lỡ tải lại trang vẫn làm tiếp được, thời gian vẫn tiếp tục chạy.
 
 **Sau khi nộp bài**
@@ -86,7 +90,9 @@ Tiến độ và lịch sử chỉ lưu trong `localStorage` của trình duyệ
 ## Cấu trúc repo và cách sửa đề
 
 ```
-data/set1.json … set9.json   # câu hỏi của từng đề (nguồn chính)
+data/set0.json               # đề mẫu chính thức của Odoo (30 câu, ảnh chụp nhúng base64)
+data/set1.json … set12.json  # câu hỏi của từng đề (nguồn chính)
+docs/question-style.md       # format đề thật và quy tắc soạn câu
 src/template.html            # giao diện + logic trang thi
 build.py                     # ghép data + template -> Odoo18_Mock_Certification.html
 docs/ui-kit.md               # bộ khung vẽ giao diện Odoo cho câu hỏi có hình

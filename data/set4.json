@@ -50,11 +50,10 @@
   "question": "Which is NOT a journal type in Odoo 18?",
   "options": [
    "Credit Card",
-   "Cash",
    "Bank",
    "Payroll"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Odoo 18 có các loại sổ Sales, Purchase, Cash, Bank, Credit Card và Miscellaneous; 'Credit Card' dùng để ghi nhận và đối soát giao dịch thẻ tín dụng. Không có loại sổ 'Payroll'.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/bank.html"
  },
@@ -158,8 +157,7 @@
   "options": [
    "Security Lead Time for Purchase",
    "Lock Confirmed Orders",
-   "Receipt Reminder",
-   "Purchase Order Approval"
+   "Receipt Reminder"
   ],
   "answer": 0,
   "explanation": "Security Lead Time for Purchase thêm số ngày dự phòng để PO do replenishment tạo ra được lên lịch sớm hơn. Receipt Reminder chỉ gửi email nhắc nhà cung cấp xác nhận ngày giao.",
@@ -230,8 +228,7 @@
   "options": [
    "Dropshipping",
    "Consignment",
-   "Multi-Step Routes",
-   "Packages"
+   "Multi-Step Routes"
   ],
   "answer": 1,
   "explanation": "Bật 'Consignment' để nhập trường Owner trên phiếu nhập; hàng của owner khác không được tính vào định giá tồn kho. Dropshipping giao thẳng từ vendor tới khách, hàng không qua kho.",
@@ -267,10 +264,9 @@
   "options": [
    "In Progress",
    "Done",
-   "Confirmed",
    "To Close"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Khi mọi work order đã xong, MO chuyển sang 'To Close'; chỉ khi bấm Produce All mới sang 'Done'. 'In Progress' là khi sản xuất mới bắt đầu.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/basic_setup/one_step_manufacturing.html"
  },
@@ -280,10 +276,9 @@
   "options": [
    "75 min",
    "165 min",
-   "90 min",
    "105 min"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Số chu kỳ = làm tròn lên 5/2 = 3; thời lượng = 10 + 5 + 3 × 30 = 105 phút. 165 phút là tính theo từng đơn vị, bỏ qua Capacity.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/advanced_configuration/using_work_centers.html"
  },
@@ -327,8 +322,7 @@
   "options": [
    "A Kit BoM",
    "A product with attributes",
-   "A Combo product",
-   "A Buy X Get Y program"
+   "A Combo product"
   ],
   "answer": 2,
   "explanation": "Product type 'Combo' chứa các combo choice; PoS hiện popup để khách chọn từng món với một giá chung. Attribute chỉ tạo biến thể của một sản phẩm, không trừ kho từng món.",
@@ -376,10 +370,9 @@
   "options": [
    "Tags",
    "Activity Types",
-   "Stages",
    "Lost Reasons"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Lý do thua được quản lý ở CRM ‣ Configuration ‣ Lost Reasons và chọn trong wizard 'Mark Lost'. Tags chỉ dùng để phân loại.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/crm/pipeline/lost_opportunities.html"
  },
@@ -387,12 +380,11 @@
   "subject": "CRM",
   "question": "Expected Revenue is $10,000 and Probability 30%. What is the Prorated Revenue?",
   "options": [
-   "$7,000",
    "$10,000",
    "$3,000",
    "$13,000"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Prorated Revenue = Expected Revenue × Probability = 10.000 × 30% = 3.000. $10,000 là Expected Revenue chưa nhân xác suất."
  },
  {
@@ -413,7 +405,6 @@
   "options": [
    "Mailing Campaigns",
    "Dedicated Server",
-   "24H Stat Mailing Reports",
    "Blacklist Option when Unsubscribing"
   ],
   "answer": 1,
@@ -434,12 +425,11 @@
   "subject": "Marketing",
   "question": "Which is NOT a Marketing Automation trigger after an email activity?",
   "options": [
-   "Mail: opened",
    "Mail: not clicked",
    "Mail: bounced",
    "Mail: forwarded"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Các trigger email gồm opened / not opened / replied / not replied / clicked / not clicked / bounced. Không có 'forwarded' vì Odoo không theo dõi việc chuyển tiếp email.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/marketing_automation.html"
  },
@@ -491,12 +481,11 @@
   "subject": "Website",
   "question": "Which redirect type fits a 2-week redirect from /shop to /summer-sale?",
   "options": [
-   "301 Moved permanently",
    "302 Moved temporarily",
    "404 Not Found",
    "308 Redirect / Rewrite"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "302 là chuyển hướng tạm thời, công cụ tìm kiếm giữ URL gốc. 301 báo URL đã chuyển vĩnh viễn, không hợp cho khuyến mãi ngắn hạn.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/websites/website/structure/pages.html"
  },
@@ -516,10 +505,9 @@
   "options": [
    "Matomo",
    "Hotjar",
-   "Adobe Analytics",
    "Plausible"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Website settings của Odoo 18 hỗ trợ Plausible (shared link) để xem số liệu trong Website ‣ Reporting ‣ Analytics. Matomo, Hotjar, Adobe không có tích hợp sẵn.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/websites/website/reporting/analytics.html"
  },
@@ -561,7 +549,6 @@
   "question": "Which attribute Display Type shows clickable colour swatches?",
   "options": [
    "Color",
-   "Pills",
    "Select",
    "Radio"
   ],
@@ -654,12 +641,11 @@
   "subject": "HR",
   "question": "Which is NOT a 'Take Time Off in' option of a time off type?",
   "options": [
-   "Day",
    "Half Day",
    "Hours",
    "Minutes"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "'Take Time Off in' chỉ có Day, Half Day và Hours; chọn Hours để xin nghỉ theo giờ (vd. Medical Appointment 2 giờ). Không có đơn vị Minutes.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/hr/time_off.html"
  },
@@ -693,10 +679,9 @@
   "options": [
    "Selection",
    "Integer",
-   "Tags",
    "Priority"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Field Priority trong Studio là selection hiển thị bằng widget ngôi sao. Selection hay Integer không hiện dạng sao.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio/fields.html"
  },
@@ -716,12 +701,11 @@
   "subject": "Studio",
   "question": "Which Studio model feature is NOT pre-selected by default?",
   "options": [
-   "Chatter",
    "Archiving",
    "Custom Sorting",
    "Tags"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Khi tạo model mới, Studio tick sẵn Custom Sorting, Chatter và Archiving. Tags, Pipeline stages... phải tự chọn.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio/models_modules_apps.html"
  },
@@ -729,12 +713,11 @@
   "subject": "Studio",
   "question": "Which trigger fires when a record has been untouched for 7 days?",
   "options": [
-   "On save",
    "After creation",
    "After last update",
    "On UI change"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Trigger 'After last update' chạy sau một khoảng thời gian kể từ lần cập nhật cuối. 'After creation' tính từ ngày tạo.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio/automated_actions.html"
  },

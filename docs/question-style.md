@@ -2,17 +2,23 @@
 
 ## Đề thật trông như thế nào
 
-Nguồn đã tham khảo (tháng 12/2026):
+### Đề mẫu chính thức (Odoo Certification Sample Test, Odoo 18)
 
-- **Trang chứng chỉ Odoo 18** (odoo.com/slides/odoo-18-functional-certification-442): 125 câu, 1,5 giờ, đúng +1, sai −½, bỏ trống 0, đạt từ 70%. Nghĩa là trung bình **khoảng 43 giây/câu**.
-- **Bộ flashcard "Odoo V.18 Certification"** (Quizlet, 74 thẻ, người dự thi soạn lại; cũng là nguồn của tài liệu trên Studocu) cho thấy câu hỏi:
-  - **ngắn**: phần lớn 8–18 từ, ít khi quá 25 từ;
-  - **đáp án ngắn**: thường 1–8 từ, là tên tính năng, tên menu, "Yes"/"No" hoặc một cụm ngắn;
-  - nhiều dạng: hỏi trực tiếp ("What…", "Where…", "How…", "Which…"), Có/Không ("Can you…?", "Is it possible…?"), Đúng/Sai (một mệnh đề, đáp án TRUE/FALSE), "Which of the following is NOT…", câu kèm hình ("In the image below…", "According to the screenshot…") và một ít tình huống ngắn.
-- **Softeko** (đội đã thi đạt Odoo 18 với 94,8%): thời gian là áp lực lớn nhất, nên luyện ở mức 30–40 giây/câu. Câu hỏi ngắn, thực tế, thường chỉ 3 lựa chọn. Nhiều câu tập trung vào cách các app liên kết với nhau.
-- Các khóa luyện thi trên Udemy có cả câu một đáp án lẫn câu chọn nhiều đáp án. Một số nguồn nhắc tới lựa chọn "I don't know" (0 điểm). Hai điểm này chưa được xác nhận từ nguồn chính thức, nên đề ở đây vẫn dùng câu một đáp án và nút *Xóa lựa chọn* thay cho "I don't know".
+Đây là nguồn chuẩn nhất. Toàn bộ 30 câu có trong trang thi ("Đề mẫu Odoo", file `data/set0.json`).
 
-Không đọc được đề mẫu chính thức (cần đăng nhập) và các thread trên Odoo forum (chặn truy cập tự động).
+- **Chia trang theo phân hệ**: 1. Introduction / 2. CRM / 3. Inventory / 4. MRP / 5. Website / eCommerce / 6. Human Resources / 7. Timesheets / 8. Project / 9. Accounting / 10. Purchase / 11. Sales. Mỗi trang 2–4 câu, nút **Tiếp tục** (hoặc CTRL+Enter), trang cuối là **Gửi**.
+- **Câu nào cũng có lựa chọn cuối "I don't know."** (0 điểm, an toàn hơn đoán sai bị −½).
+- Số lựa chọn (chưa kể "I don't know."): **3 lựa chọn ở 24/30 câu**, 2 lựa chọn (Yes/No, True/False) ở 5 câu, 4 lựa chọn ở 1 câu (có "All of the above"). Có cả "None of the above".
+- Câu hỏi: trung vị **12 từ**, dài nhất 38 từ (câu tình huống có số liệu). Đáp án: trung vị **7 từ**, có khi chỉ "Yes"/"No", có khi là một câu đầy đủ tới 26 từ.
+- **6/30 câu có ảnh chụp màn hình thật**: thanh tìm kiếm với hai bộ lọc, form activity type, form sản phẩm, tab Purchase của sản phẩm, biểu đồ tồn kho, tab Inventory/Routes.
+- Dạng câu: hỏi trực tiếp ("Where do you define…", "What happens…"), Có/Không ("Can you…?"), Đúng/Sai ("Any task can become a sub-task later on."), câu đọc hình và một câu tình huống tính toán (reordering rule + bảng giá nhà cung cấp).
+- Đáp án đúng **không** luôn là lựa chọn ngắn hay dài: trong đề mẫu, đáp án đúng dài nhất ở khoảng 1/3 số câu.
+
+### Nguồn khác
+
+- **Trang chứng chỉ Odoo 18**: 125 câu, 1,5 giờ, đúng +1, sai −½, bỏ trống / I don't know 0, đạt từ 70%. Trung bình **khoảng 43 giây/câu**.
+- **Bộ flashcard "Odoo V.18 Certification"** (Quizlet, 74 thẻ, người dự thi soạn lại; bản trên Studocu và Docsity là bản chép của bộ này): trùng nhiều câu với đề mẫu (search AND, contact multi-company, activity Reminder 7 ngày), xem [on-tap-flashcards-odoo18.md](on-tap-flashcards-odoo18.md).
+- **Softeko** (đội đã thi đạt Odoo 18 với 94,8%): áp lực thời gian là khó nhất, nên luyện ở mức 30–40 giây/câu.
 
 ## Quy tắc soạn câu
 
@@ -22,8 +28,9 @@ Không đọc được đề mẫu chính thức (cần đăng nhập) và các 
 - Không nhồi chi tiết thừa vào câu hỏi. Mỗi câu kiểm tra **một** ý.
 
 **Số lựa chọn**
-- 2–4 lựa chọn. Câu Đúng/Sai: đúng 2 lựa chọn `"True"`, `"False"`. Câu Có/Không: 2–3 lựa chọn (`"Yes"`, `"No"`, hoặc `"Yes, …"` / `"No, …"` ngắn).
-- Câu hỏi trực tiếp: thường 3 hoặc 4 lựa chọn.
+- **3 lựa chọn** cho câu hỏi thường (như đề mẫu). Câu Đúng/Sai: đúng 2 lựa chọn `"True"`, `"False"`. Câu Có/Không: 2–3 lựa chọn (`"Yes"`, `"No"`, hoặc `"Yes, …"` / `"No, …"`).
+- 4 lựa chọn chỉ khi có "All of the above".
+- **Không** đưa "I don't know." vào dữ liệu: trang thi tự thêm vào cuối mọi câu.
 
 **Tỉ lệ dạng câu mỗi đề (gần đúng)**
 

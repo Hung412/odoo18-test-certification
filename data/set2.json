@@ -16,7 +16,6 @@
   "question": "Which payment term 'Reduced tax' option lowers the tax base only when the customer pays early?",
   "options": [
    "On early payment",
-   "Based on Payment",
    "Always (upon invoice)",
    "Never"
   ],
@@ -30,7 +29,6 @@
   "options": [
    "On the journal",
    "In Accounting settings",
-   "On the fiscal position",
    "On the credit note"
   ],
   "answer": 0,
@@ -53,12 +51,11 @@
   "subject": "Accounting",
   "question": "What pre-fills an analytic account on every bill from a given vendor?",
   "options": [
-   "A fiscal position",
    "A mandatory analytic plan",
    "A reconciliation model",
    "An analytic distribution model"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Analytic Distribution Model tự áp dụng phân bổ analytic khi thỏa điều kiện như partner. Plan Mandatory chỉ bắt buộc nhập, không tự điền.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/reporting/analytic_accounting.html"
  },
@@ -78,11 +75,10 @@
   "question": "Which is NOT an asset depreciation method in Odoo 18?",
   "options": [
    "Straight Line",
-   "Declining",
    "Units of Production",
    "Declining Then Straight Line"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Odoo 18 có ba phương pháp: Straight Line, Declining và Declining Then Straight Line. Units of Production không có sẵn.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/vendor_bills/assets.html"
  },
@@ -90,12 +86,11 @@
   "subject": "Accounting",
   "question": "What does a company need to send invoices through Peppol from Odoo?",
   "options": [
-   "Bank Synchronization",
    "Manual UBL upload to Peppol",
    "Snailmail credits",
    "Peppol registration"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Odoo là access point Peppol: công ty đăng ký Peppol trong Accounting settings rồi gửi qua 'Send & Print'. Snailmail là gửi thư giấy.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/finance/accounting/customer_invoices/electronic_invoicing.html"
  },
@@ -116,7 +111,6 @@
   "question": "A new company's first fiscal period lasts 18 months. How do you configure it?",
   "options": [
    "Create an 18-month Fiscal Year",
-   "Set a Lock Everything date",
    "Change the fiscal year's Last Day",
    "Create a second company"
   ],
@@ -128,12 +122,11 @@
   "subject": "Sales",
   "question": "A quotation template requires a 40% prepayment. What confirms the order online?",
   "options": [
-   "A 40% vendor bill",
    "Paying 40% online",
    "Signing only",
    "Paying 40% at delivery"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "Với Online Payment và prepayment 40%, khách phải thanh toán 40% trên portal để xác nhận đơn. Chỉ ký là chưa đủ.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/sales/sales_quotations/get_paid_to_validate.html"
  },
@@ -166,10 +159,9 @@
   "options": [
    "It is ignored entirely",
    "As a discount on each line",
-   "As a separate credit note",
    "As a deducted line"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Hóa đơn cuối có một dòng trừ khoản down payment đã lập hóa đơn trước đó. Không cần tạo credit note riêng.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/sales/invoicing/down_payment.html"
  },
@@ -179,7 +171,6 @@
   "options": [
    "Removing the payment term",
    "Sale Warning: Blocking Message",
-   "Archiving the customer's pricelist",
    "Fiscal position set to 'Blocked'"
   ],
   "answer": 1,
@@ -190,12 +181,11 @@
   "subject": "Sales",
   "question": "Where do you set the pricelist applied automatically to a customer's quotations?",
   "options": [
-   "On the customer's sales team",
    "In the quotation template",
    "On the salesperson's user preferences",
    "Customer's Sales & Purchase tab"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Pricelist gán ở tab Sales & Purchase của khách sẽ tự áp dụng khi tạo báo giá cho khách đó. Sales team và quotation template không quyết định pricelist của khách.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/sales/products_prices/prices/pricing.html"
  },
@@ -205,8 +195,7 @@
   "options": [
    "Invoicing Target",
    "Expected Revenue",
-   "Quota",
-   "Budget"
+   "Quota"
   ],
   "answer": 0,
   "explanation": "Trường Invoicing Target trên Sales Team hiển thị tiến độ doanh thu trên dashboard của team. Expected Revenue là trường của opportunity.",
@@ -218,7 +207,6 @@
   "options": [
    "Margins",
    "Discounts",
-   "Loyalty",
    "Pricelists"
   ],
   "answer": 1,
@@ -229,12 +217,11 @@
   "subject": "Sales",
   "question": "Which is NOT handled by the 'Discounts, Loyalty & Gift Card' setting?",
   "options": [
-   "Coupons",
    "Gift cards",
    "eWallets",
    "Pricelists"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Setting này bật coupon, promotion, loyalty, gift card và eWallet. Pricelists là setting riêng, chỉ quản lý giá theo quy tắc.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/sales/products_prices/loyalty_discount.html"
  },
@@ -279,10 +266,9 @@
   "options": [
    "A new agreement is created",
    "Nothing",
-   "The blanket order closes",
    "Its Ordered quantity"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "RFQ tạo từ blanket order được liên kết với thỏa thuận và cột Ordered tăng thêm 200. Thỏa thuận vẫn mở cho các lần đặt tiếp.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/manage_deals/blanket_orders.html"
  },
@@ -304,7 +290,6 @@
   "options": [
    "Purchase Order Approval",
    "Lock Confirmed Orders",
-   "3-way matching",
    "Receipt Reminder"
   ],
   "answer": 1,
@@ -317,10 +302,9 @@
   "options": [
    "Payment Reference",
    "Source Document",
-   "Incoterm",
    "Auto-Complete"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Auto-Complete trên hóa đơn mua nháp cho chọn PO để tự điền các dòng. Source Document chỉ là trường tham chiếu văn bản.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html"
  },
@@ -330,7 +314,6 @@
   "options": [
    "Orders once without keeping the rule",
    "Creates a blanket order",
-   "Sets the rule to Manual",
    "Confirms all draft RFQs"
   ],
   "answer": 0,
@@ -343,7 +326,6 @@
   "options": [
    "On the selected cell",
    "On a new sheet",
-   "In a new dashboard",
    "In an .xlsx attachment"
   ],
   "answer": 1,
@@ -365,12 +347,11 @@
   "subject": "Spreadsheet",
   "question": "A global filter affects only one of three pivots. What is missing?",
   "options": [
-   "A saved template",
    "A second filter",
    "Sheet protection",
    "Field matching"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Mỗi data source phải được field matching thì global filter mới áp dụng. Global filter áp dụng cho mọi sheet, không cần template.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/productivity/spreadsheet/work_with_data/global_filters.html"
  },
@@ -380,8 +361,7 @@
   "options": [
    "Name a version",
    "Save as template",
-   "Freeze and share",
-   "Refresh all data"
+   "Freeze and share"
   ],
   "answer": 0,
   "explanation": "File ‣ See version history cho phép đặt tên phiên bản quan trọng và khôi phục. Save as template tạo mẫu mới, không theo dõi lịch sử.",
@@ -404,7 +384,6 @@
   "options": [
    "PIVOT.HEADER",
    "ODOO.BALANCE",
-   "ODOO.LIST",
    "ODOO.CURRENCY.RATE"
   ],
   "answer": 1,
@@ -439,12 +418,11 @@
   "subject": "Inventory",
   "question": "Why can't the 'Replenish on Order (MTO)' route be selected on a product?",
   "options": [
-   "It needs Dropshipping enabled",
    "It is set on categories only",
    "It needs Manufacturing",
    "It is archived by default"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Trong Odoo 18, route MTO bị archive mặc định; cần unarchive (menu Routes của Multi-Step Routes). MTO không phụ thuộc Manufacturing hay Dropshipping.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory.html"
  },
@@ -454,7 +432,6 @@
   "options": [
    "By Lots",
    "By Quantity",
-   "Consignment",
    "By Unique Serial Number"
   ],
   "answer": 0,
@@ -467,8 +444,7 @@
   "options": [
    "Best Before Date",
    "Removal Date",
-   "Alert Date",
-   "Lot creation date"
+   "Alert Date"
   ],
   "answer": 1,
   "explanation": "FEFO sắp xếp lot theo Removal Date. Alert Date chỉ dùng để cảnh báo, không quyết định thứ tự lấy hàng.",
@@ -478,12 +454,11 @@
   "subject": "Inventory",
   "question": "AVCO: 10 units at $10, then 10 more at $20. What is the unit cost?",
   "options": [
-   "$10",
    "$12.50",
    "$15",
    "$20"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "AVCO tính bình quân gia quyền: (10×10 + 10×20) / 20 = $15. $20 là giá lần nhập cuối.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory.html"
  },
@@ -491,12 +466,11 @@
   "subject": "Inventory",
   "question": "Which Inventory setting enables the 'Put in Pack' button?",
   "options": [
-   "Consignment",
    "Batch, Wave & Cluster Transfers",
    "Product Packagings",
    "Packages"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Setting Packages cho đóng hàng vào package vật lý bằng Put in Pack. Product Packagings chỉ định nghĩa quy cách đóng gói.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory.html"
  },
@@ -506,7 +480,6 @@
   "options": [
    "A move to Inventory adjustment",
    "A return to the main vendor",
-   "No move, only a quantity update",
    "A scrap order for the difference"
   ],
   "answer": 0,
@@ -519,7 +492,6 @@
   "options": [
    "Whole transfers",
    "Product lines",
-   "Receipts only",
    "Transfers from several warehouses"
   ],
   "answer": 1,
@@ -556,10 +528,9 @@
   "options": [
    "An ECO for each variant",
    "A product category per color",
-   "A second Kit BoM",
    "Apply on Variants"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Apply on Variants trên dòng component cho một BoM dùng chung nhưng component khác theo biến thể. ECO quản lý phiên bản BoM.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing.html"
  },
@@ -569,8 +540,7 @@
   "options": [
    "Time Efficiency",
    "Alternative Workcenters",
-   "Capacity",
-   "Working Hours"
+   "Capacity"
   ],
   "answer": 1,
   "explanation": "Alternative Workcenters cho Odoo dời work order sang work center thay thế khi work center chính bận. Time Efficiency chỉ chỉnh thời lượng.",
@@ -604,11 +574,10 @@
   "question": "Where do you create a quality check for a production step?",
   "options": [
    "Product form Inventory tab",
-   "On the BoM",
    "Quality ‣ Control Points",
    "Work center Capacity tab"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Control Point định nghĩa khi nào và ở đâu tạo quality check (operation type, operation của work order). Work center không cấu hình kiểm tra chất lượng.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing.html"
  },
@@ -618,10 +587,9 @@
   "options": [
    "Create three MOs",
    "Change Manufacturing Readiness",
-   "Order operations by sequence",
    "Use Blocked By on operations"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Bật Work Order Dependencies và đặt Blocked By giữa các operation. Manufacturing Readiness chỉ quyết định khi nào MO sẵn sàng.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing.html"
  },
@@ -631,8 +599,7 @@
   "options": [
    "BoM + Manufacture route",
    "MPS enabled for the product",
-   "A Kit BoM",
-   "A vendor + the Buy route"
+   "A Kit BoM"
   ],
   "answer": 0,
   "explanation": "Sản phẩm cần có BoM và route Manufacture. BoM loại Kit không bao giờ tạo MO.",
@@ -656,8 +623,7 @@
   "options": [
    "A VIP fiscal position",
    "A VIP gift card program",
-   "A VIP pricelist",
-   "A separate VIP Point of Sale"
+   "A VIP pricelist"
   ],
   "answer": 2,
   "explanation": "Flexible Pricelists cho dùng nhiều bảng giá; pricelist trên khách được áp dụng khi chọn khách. Fiscal position đổi thuế, không đổi giá.",
@@ -680,11 +646,10 @@
   "question": "Which PoS setting lets the cashier turn the change into a tip?",
   "options": [
    "Global Discounts",
-   "Customer Account",
    "Cash Rounding",
    "Tips"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Setting Tips cho thêm tiền tip hoặc chuyển tiền thừa thành tip. Global Discounts dùng giảm giá toàn đơn.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale.html"
  },
@@ -694,8 +659,7 @@
   "options": [
    "QR menu",
    "Kiosk",
-   "QR menu + Ordering",
-   "Disable"
+   "QR menu + Ordering"
   ],
   "answer": 2,
   "explanation": "QR menu + Ordering cho xem menu và đặt món bằng điện thoại. QR menu chỉ cho xem menu.",
@@ -707,7 +671,6 @@
   "options": [
    "eWallet",
    "Gift Card",
-   "Promotions",
    "Discount Code"
   ],
   "answer": 1,
@@ -718,12 +681,11 @@
   "subject": "Point of Sale",
   "question": "What must be set on a product sold by weight with an IoT scale?",
   "options": [
-   "Type Service, unit kg",
    "A 1 kg packaging",
    "To Weigh With Scale",
    "One variant per weight"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Tick To Weigh With Scale để PoS lấy trọng lượng từ cân qua IoT box. Variant hay packaging không đọc được trọng lượng.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale.html"
  },
@@ -733,10 +695,9 @@
   "options": [
    "An IOT-connected screen",
    "None",
-   "The same device",
    "Another device"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Another device mở customer display trên thiết bị khác mà không cần IoT box. 'An IOT-connected screen' bắt buộc có IoT box.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/point_of_sale.html"
  },
@@ -756,7 +717,6 @@
   "question": "What happens when an opportunity moves to an 'Is Won Stage'?",
   "options": [
    "It becomes Won (100%)",
-   "A quotation is created",
    "Nothing until 'Won' is clicked",
    "It is archived"
   ],
@@ -781,8 +741,7 @@
   "options": [
    "Mailing Lists",
    "Lead Mining",
-   "Predictive Lead Scoring",
-   "Rule-Based Assignment"
+   "Predictive Lead Scoring"
   ],
   "answer": 1,
   "explanation": "Lead Mining tạo lead mới từ cơ sở dữ liệu doanh nghiệp theo tiêu chí và trừ IAP credits. Predictive Lead Scoring chỉ chấm điểm lead đã có.",
@@ -794,8 +753,7 @@
   "options": [
    "A banner after conversion",
    "A database constraint",
-   "A 'Similar Leads' smart button",
-   "The Lead Mining report"
+   "A 'Similar Leads' smart button"
   ],
   "answer": 2,
   "explanation": "Smart button 'Similar Leads' liệt kê bản ghi trùng email/điện thoại/công ty để xem và merge. Odoo không chặn trùng bằng constraint.",
@@ -805,12 +763,11 @@
   "subject": "CRM",
   "question": "Where do you make emails to sales@company.com create opportunities for a team?",
   "options": [
-   "The user form",
    "Lost Reasons",
    "Mailing Lists",
    "The team's Email Alias"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Mỗi Sales Team có Email Alias; email gửi tới alias tạo lead/opportunity cho team đó. Mailing Lists phục vụ gửi email marketing.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/crm/acquire_leads/email_manual.html"
  },
@@ -819,7 +776,6 @@
   "question": "Where do you choose the fields used by Predictive Lead Scoring?",
   "options": [
    "Update Probabilities",
-   "Scheduled Actions",
    "Each stage's Requirements",
    "Sales team Assignment Rules"
   ],
@@ -833,7 +789,6 @@
   "options": [
    "Lead Mining",
    "Visits to Leads",
-   "Contact Us form",
    "Rule-Based Assignment"
   ],
   "answer": 1,
@@ -845,11 +800,10 @@
   "question": "How do you email tagged opportunities without creating a mailing list?",
   "options": [
    "Import them into a new list",
-   "It is not possible",
    "Recipients: Lead/Opportunity",
    "'Send message' in the Kanban"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Field Recipients của mailing cho chọn model Lead/Opportunity kèm bộ lọc (ví dụ theo tag). Không bắt buộc tạo mailing list.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/email_marketing.html"
  },
@@ -859,10 +813,9 @@
   "options": [
    "Visits to Leads",
    "Blacklist Option when Unsubscribing",
-   "A portal account first",
    "Newsletter building block"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Building block Newsletter gắn với mailing list cho khách tự nhập email đăng ký. Blacklist Option liên quan đến hủy đăng ký.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/email_marketing/mailing_lists.html"
  },
@@ -884,8 +837,7 @@
   "options": [
    "Out-of-order activities",
    "Duplicate participants",
-   "Wrong UTM source",
-   "Wrong mail server"
+   "Wrong UTM source"
   ],
   "answer": 1,
   "explanation": "'Unicity based on' chọn field (vd. email) để một người không vào campaign hai lần. Thứ tự activity do trigger và delay quyết định.",
@@ -896,11 +848,10 @@
   "question": "Which Marketing Automation activity type updates a field on the record?",
   "options": [
    "Email",
-   "SMS",
    "Server Action",
    "Mail: clicked"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Server Action chạy hành động server (cập nhật field, thêm tag...) trên bản ghi. 'Mail: clicked' là trigger, không phải loại activity.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/marketing_automation/workflow_activities.html"
  },
@@ -909,11 +860,10 @@
   "question": "What saves setup time for a monthly workshop with identical tickets?",
   "options": [
    "A Marketing Automation campaign",
-   "Duplicated registrations",
    "A recurring calendar event",
    "An Event Template"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Event Template lưu sẵn vé và lịch gửi email, tự điền khi chọn trên event mới. Recurring calendar event không tạo vé.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/events/event_setup/event_templates.html"
  },
@@ -933,12 +883,11 @@
   "subject": "Marketing",
   "question": "How do SMS mailing recipients stop future SMS campaigns?",
   "options": [
-   "A private mailing list",
    "'Include opt-out link'",
    "The email Blacklist option",
    "Typing STOP manually"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "SMS mailing có tùy chọn 'Include opt-out link' để thêm link hủy đăng ký. Blacklist của Email Marketing chỉ áp dụng cho email.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/sms_marketing.html"
  },
@@ -946,12 +895,11 @@
   "subject": "Survey",
   "question": "Where do you set a time limit in minutes for a survey?",
   "options": [
-   "The invitation wizard",
    "On each question",
    "Options tab: Survey Time Limit",
    "Surveys configuration settings"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Survey Time Limit được bật trong tab Options và nhập số phút. Từng câu hỏi không có giới hạn thời gian (trừ live session).",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/surveys/create.html"
  },
@@ -970,12 +918,11 @@
   "subject": "Survey",
   "question": "Which option gives each participant random questions from each section?",
   "options": [
-   "Allow Roaming",
    "Scoring without answers",
    "One page per question",
    "Randomized per Section"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Question Selection 'Randomized per Section' chọn ngẫu nhiên số câu đã định cho từng section. Pagination chỉ thay đổi cách chia trang.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/surveys/create.html"
  },
@@ -983,12 +930,11 @@
   "subject": "Survey",
   "question": "Which of the following is NOT a survey Pagination option in Odoo 18?",
   "options": [
-   "One page per question",
    "One page per section",
    "One page per participant",
    "One page with all the questions"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Pagination có 3 lựa chọn: One page per question, One page per section, One page with all the questions. 'One page per participant' không tồn tại.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/marketing/surveys/create.html"
  },
@@ -998,7 +944,6 @@
   "options": [
    "Certification content",
    "Attach a survey PDF",
-   "Create a Live Session",
    "Paste a survey link"
   ],
   "answer": 0,
@@ -1011,8 +956,7 @@
   "options": [
    "Export to Excel only",
    "The answer's filter icon",
-   "Create a survey per answer",
-   "Scoring options"
+   "Create a survey per answer"
   ],
   "answer": 1,
   "explanation": "Trang Results có biểu tượng lọc cạnh mỗi đáp án để lọc toàn bộ kết quả theo người đã chọn đáp án đó.",
@@ -1022,12 +966,11 @@
   "subject": "Website",
   "question": "Which page Visibility requires visitors to enter a password?",
   "options": [
-   "Unpublished",
    "Signed In",
    "With Password",
    "Restricted Group"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Visibility gồm All, Signed In, Restricted Group, With Password. 'Signed In' yêu cầu đăng nhập, không phải mật khẩu riêng của trang.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/websites/website/structure/pages.html"
  },
@@ -1058,12 +1001,11 @@
   "subject": "Website",
   "question": "Where is a chatbot linked to specific website pages?",
   "options": [
-   "Sales team form",
    "A Chatbot building block",
    "Cookies Bar settings",
    "Live Chat channel rules"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Chatbot được kích hoạt qua Channel Rules của Live Chat (chọn chatbot, URL regex). Không có building block chatbot.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/websites/livechat/chatbots.html"
  },
@@ -1071,12 +1013,11 @@
   "subject": "Website",
   "question": "How do you connect Google Analytics to an Odoo website?",
   "options": [
-   "Enable Plausible",
    "Measurement ID in settings",
    "Paste code in meta tags",
    "Install a Google Analytics app"
   ],
-  "answer": 1,
+  "answer": 0,
   "explanation": "Trong Website settings, bật Google Analytics và nhập Measurement ID. Plausible là công cụ phân tích riêng.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/websites/website/reporting/analytics.html"
  },
@@ -1109,8 +1050,7 @@
   "options": [
    "Remove it from the eCommerce categories",
    "Delete the attribute",
-   "eCommerce Filter Visibility: Hidden",
-   "Variants Creation Mode: Never"
+   "eCommerce Filter Visibility: Hidden"
   ],
   "answer": 2,
   "explanation": "Attribute có field eCommerce Filter Visibility (Visible/Hidden). Variants Creation Mode chỉ ảnh hưởng việc sinh biến thể.",
@@ -1133,8 +1073,7 @@
   "options": [
    "FedEx",
    "UPS",
-   "Fixed Price",
-   "DHL Express"
+   "Fixed Price"
   ],
   "answer": 2,
   "explanation": "Shipping connector (FedEx, UPS, DHL...) lấy giá thời gian thực từ hãng. Fixed Price chỉ là giá cố định tự nhập.",
@@ -1146,10 +1085,9 @@
   "options": [
    "In an add-to-cart pop-up",
    "In the customer portal",
-   "On the product page",
    "In the cart"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Accessory Products được gợi ý ở bước xem giỏ hàng. Pop-up khi thêm vào giỏ là Optional Products, cuối trang sản phẩm là Alternative Products.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/websites/ecommerce/products/cross_upselling.html"
  },
@@ -1159,8 +1097,7 @@
   "options": [
    "Express Checkout",
    "Buy Now",
-   "Extra Step During Checkout",
-   "Guest checkout"
+   "Extra Step During Checkout"
   ],
   "answer": 0,
   "explanation": "Express Checkout dùng ví điện tử (Google Pay, Apple Pay) để lấy địa chỉ và thanh toán ngay. Buy Now chỉ bỏ qua giỏ hàng.",
@@ -1204,12 +1141,11 @@
   "subject": "Project",
   "question": "Which task state is NOT set manually by the user?",
   "options": [
-   "In Progress",
    "Changes Requested",
    "Approved",
    "Waiting"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Waiting được Odoo tự đặt khi task bị chặn bởi task chưa đóng (Task Dependencies). Các state khác do người dùng chọn.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/services/project/tasks.html"
  },
@@ -1219,8 +1155,7 @@
   "options": [
    "Project",
    "Project & Task",
-   "Task",
-   "Nothing"
+   "Task"
   ],
   "answer": 2,
   "explanation": "'Task' tạo task trong project chọn sẵn trên product. 'Project' và 'Project & Task' đều tạo project mới khi xác nhận SO.",
@@ -1253,12 +1188,11 @@
   "subject": "Project",
   "question": "Which setting shows projects themselves in a kanban by stage?",
   "options": [
-   "Milestones",
    "Task Dependencies",
    "Personal stages",
    "Project Stages"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Project Stages nhóm các project theo stage trong kanban. Personal stages chỉ áp dụng cho task của từng user.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/services/project.html"
  },
@@ -1267,7 +1201,6 @@
   "question": "What does a task need to appear as a bar in the Gantt view?",
   "options": [
    "Planned dates",
-   "Two assignees",
    "Allocated time",
    "A milestone"
   ],
@@ -1292,7 +1225,6 @@
   "options": [
    "Based on Timesheets",
    "Prepaid/Fixed Price",
-   "Based on Milestones",
    "Delivered Quantity (Manual)"
   ],
   "answer": 1,
@@ -1303,12 +1235,11 @@
   "subject": "Timesheets",
   "question": "Which Timesheets setting makes Odoo invoice only timesheets that have been validated?",
   "options": [
-   "Encoding Method: Days",
    "Approver Reminder",
    "Validated timesheets only",
    "Private project visibility"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Timesheets Invoicing có hai lựa chọn: All recorded timesheets hoặc Validated timesheets only. Approver Reminder chỉ nhắc người duyệt.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/sales/sales/invoicing/time_materials.html"
  },
@@ -1317,11 +1248,10 @@
   "question": "What does stopping the timer on a Field Service task create?",
   "options": [
    "An expense",
-   "An activity",
    "An attendance",
    "A timesheet entry"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Timer trên task Field Service tạo timesheet trên task đó. Attendance là chấm công vào/ra, không gắn với task.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/services/field_service.html"
  },
@@ -1341,7 +1271,6 @@
   "question": "Which field defines the cost used to value an employee's timesheets in project profitability?",
   "options": [
    "Hourly Cost on the employee",
-   "The project's hourly rate",
    "The working schedule",
    "Cost of the service product"
   ],
@@ -1355,8 +1284,7 @@
   "options": [
    "Employee tags",
    "A Languages skill type",
-   "The Job Position",
-   "A Studio field"
+   "The Job Position"
   ],
   "answer": 1,
   "explanation": "Skill Types cho định nghĩa skill và các level, gán ở tab Resume của nhân viên. Tags không có khái niệm level.",
@@ -1367,11 +1295,10 @@
   "question": "Which employee field determines where the employee appears in the organization chart?",
   "options": [
    "Job Position",
-   "Coach field",
    "Manager",
    "Department"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Org chart dựa trên trường Manager. Coach chỉ là người hướng dẫn, không quyết định vị trí trong sơ đồ.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/hr/employees.html"
  },
@@ -1379,12 +1306,11 @@
   "subject": "HR",
   "question": "Which option lets employees request extra allocation days for a time off type?",
   "options": [
-   "Kind: Worked Time",
    "Approval: No Validation",
    "Requires allocation: No Limit",
    "Extra Days Requests Allowed"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Employee Requests = 'Extra Days Requests Allowed' cho nhân viên tự gửi yêu cầu allocation. Approval chỉ quy định mức duyệt.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/hr/time_off.html"
  },
@@ -1394,7 +1320,6 @@
   "options": [
    "The 'Hired Stage' checkbox",
    "Being the last stage",
-   "An email template",
    "Being folded"
   ],
   "answer": 0,
@@ -1431,7 +1356,6 @@
   "options": [
    "On vehicle models",
    "Fleet settings",
-   "On the odometer log",
    "On the driver's employee form"
   ],
   "answer": 1,
@@ -1442,12 +1366,11 @@
   "subject": "HR",
   "question": "Where are public holidays configured so they are not deducted from time off?",
   "options": [
-   "Employee form",
    "Calendar app",
    "Time Off ‣ Configuration ‣ Public Holidays",
    "Accrual Plans"
   ],
-  "answer": 2,
+  "answer": 1,
   "explanation": "Public Holidays khai báo tại Time Off ‣ Configuration ‣ Public Holidays và được loại khỏi số ngày nghỉ bị trừ. Calendar app chỉ là lịch họp.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/hr/time_off.html"
  },
@@ -1468,10 +1391,9 @@
   "options": [
    "Approval on every save",
    "Applies only to customers tagged exclusive",
-   "Only one fixed approver",
    "Approver can't approve other rules"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Người đã duyệt rule này không thể duyệt các rule khác trên cùng bản ghi, đảm bảo nhiều người khác nhau phê duyệt.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio/approval_rules.html"
  },
@@ -1492,8 +1414,7 @@
   "options": [
    "A start date field",
    "A Many2one to Users",
-   "A Monetary field",
-   "A stage field"
+   "A Monetary field"
   ],
   "answer": 0,
   "explanation": "Calendar view cần ít nhất một field date/datetime làm ngày bắt đầu. Stage dùng cho kanban.",
@@ -1505,7 +1426,6 @@
   "options": [
    "Send Email",
    "Send Webhook Notification",
-   "Create Activity",
    "Execute Code"
   ],
   "answer": 1,
@@ -1518,8 +1438,7 @@
   "options": [
    "Notes",
    "Columns",
-   "Tabs",
-   "Lines"
+   "Tabs"
   ],
   "answer": 2,
   "explanation": "Component Tabs tạo notebook/tab mới trên form. Columns chỉ chia bố cục thành cột.",
@@ -1531,10 +1450,9 @@
   "options": [
    "Set a default group by",
    "Show Invisible Elements",
-   "Add a Lines field",
    "Make the list editable"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "Thuộc tính editable của list cho tạo/sửa trực tiếp trên dòng. Show Invisible Elements chỉ hiện phần tử ẩn trong Studio.",
   "ref": "https://www.odoo.com/documentation/18.0/applications/studio/views.html"
  },
